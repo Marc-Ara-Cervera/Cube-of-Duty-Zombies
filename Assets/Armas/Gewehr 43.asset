@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b7a4fc7c94db694281487bbb2a12208, type: 3}
+  m_Name: Gewehr 43
+  m_EditorClassIdentifier: 
+  nombre: Gewehr 43
+  "int_da\xF1o": 25
+  int_balas: 4
+  int_cargadores: 10
+  int_balasMax: 6
+  int_balasMaxFin: 6
+  int_cargadoresMax: 10
+  int_cargadoresMaxFin: 10
+  int_nivelArma: 1
+  bool_automatica: 0
+  AC_sonidoDisparo: {fileID: 8300000, guid: 99f87590e993d3044b33a906f5c3c311, type: 3}
+  AC_quitarCargador: {fileID: 8300000, guid: 6b3ee36676841be4ea4142fa63036003, type: 3}
+  AC_ponerCargador: {fileID: 8300000, guid: aa08f10dcbcc56e48a303db53b37f05d, type: 3}
+  AC_cerrojo: {fileID: 8300000, guid: 0a19ddc8c966af648812b574361309f6, type: 3}

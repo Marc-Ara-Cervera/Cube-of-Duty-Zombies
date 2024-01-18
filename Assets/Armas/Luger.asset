@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b7a4fc7c94db694281487bbb2a12208, type: 3}
+  m_Name: Luger
+  m_EditorClassIdentifier: 
+  nombre: Luger
+  "int_da\xF1o": 12
+  int_balas: 8
+  int_cargadores: 10
+  int_balasMax: 8
+  int_balasMaxFin: 8
+  int_cargadoresMax: 10
+  int_cargadoresMaxFin: 10
+  int_nivelArma: 1
+  bool_automatica: 0
+  AC_sonidoDisparo: {fileID: 8300000, guid: 80527120c2826aa4697ebefbed9a01b0, type: 3}
+  AC_quitarCargador: {fileID: 8300000, guid: dc9618a44189349428734492d0b2728b, type: 3}
+  AC_ponerCargador: {fileID: 8300000, guid: 2cfe0d7d76e4b05498544911530ceb95, type: 3}
+  AC_cerrojo: {fileID: 0}
