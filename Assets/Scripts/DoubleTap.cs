@@ -55,7 +55,10 @@ public class DoubleTap : MonoBehaviour
 
     private void comprar()
     {
-        controlador_Partida.mult_Daño = 2;
+        if(!(controlador_Partida.mult_Daño == 1000))
+        {
+            controlador_Partida.mult_Daño = 2;
+        }
         controlador_Partida.activarVentaja(imagenVentaja);
 
         comprado = true;

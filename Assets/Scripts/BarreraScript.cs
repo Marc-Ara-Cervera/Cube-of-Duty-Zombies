@@ -121,5 +121,9 @@ public class BarreraScript : MonoBehaviour
         }
         yield return new WaitForSeconds(3.3f);
         reparable = true;
+        if(vida >= 200)
+        {
+            controladorUI.textoReparar(false);
+        }
     }
 }
