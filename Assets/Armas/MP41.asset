@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: MP41
   m_EditorClassIdentifier: 
   nombre: MP41
-  "int_da\xF1o": 5
-  int_balas: 10
-  int_cargadores: 11
+  "int_da\xF1o": 8
+  int_balas: 32
+  int_cargadores: 12
   int_balasMax: 32
   int_balasMaxFin: 32
   int_cargadoresMax: 12

@@ -50,6 +50,8 @@ public class ControladorPartida : MonoBehaviour
 
     void Start()
     {
+        //Debug.Log(Input.touchSupported);
+
         inventario = GO_Arma.GetComponent<Inventario>();
         AS_FinPotenciador = GameObject.Find("AS_FinPotenciador").GetComponent<AudioSource>();
         AS_GameOver = GameObject.Find("AS_GameOver").GetComponent <AudioSource>();
@@ -215,7 +217,7 @@ public class ControladorPartida : MonoBehaviour
             if (ronda%2 == 0)
             {
                 //Es par
-                vidaZombie += 5;
+                vidaZombie += 6;
             }
             else
             {
@@ -245,16 +247,22 @@ public class ControladorPartida : MonoBehaviour
         
     }
 
+    Coroutine crr_DP;
+
     public void EmpezarCorrutinaDP()
     {
-        StopCoroutine(doblePuntuacion());
+        if (crr_DP != null)
+            StopCoroutine(doblePuntuacion());
         StartCoroutine(doblePuntuacion());
     }
 
+    Coroutine crr_IK;
+
     public void EmpezarCorrutinaIK()
     {
-        StopCoroutine(BajaInstantanea());
-        StartCoroutine(BajaInstantanea());
+        if(crr_IK != null)
+            StopCoroutine(crr_IK);
+        crr_IK = StartCoroutine(BajaInstantanea());
     }
 
     //Partida

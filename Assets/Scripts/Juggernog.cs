@@ -55,7 +55,7 @@ public class Juggernog : MonoBehaviour
 
     private void comprar()
     {
-        controlador_Jugador.int_vidaInicial = 150;
+        controlador_Jugador.int_vidaInicial = 250;
         controlador_Partida.activarVentaja(imagenVentaja);
 
         comprado = true;

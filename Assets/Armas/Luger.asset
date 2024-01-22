@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Luger
   m_EditorClassIdentifier: 
   nombre: Luger
-  "int_da\xF1o": 12
+  "int_da\xF1o": 15
   int_balas: 8
-  int_cargadores: 10
+  int_cargadores: 12
   int_balasMax: 8
   int_balasMaxFin: 8
-  int_cargadoresMax: 10
-  int_cargadoresMaxFin: 10
+  int_cargadoresMax: 12
+  int_cargadoresMaxFin: 12
   int_nivelArma: 1
   bool_automatica: 0
   AC_sonidoDisparo: {fileID: 8300000, guid: 80527120c2826aa4697ebefbed9a01b0, type: 3}

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Thompson
   m_EditorClassIdentifier: 
   nombre: Thompson
-  "int_da\xF1o": 4
+  "int_da\xF1o": 10
   int_balas: 100
-  int_cargadores: 5
+  int_cargadores: 8
   int_balasMax: 100
   int_balasMaxFin: 100
   int_cargadoresMax: 6

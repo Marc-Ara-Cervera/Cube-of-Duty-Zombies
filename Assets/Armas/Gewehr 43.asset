@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Gewehr 43
   m_EditorClassIdentifier: 
   nombre: Gewehr 43
-  "int_da\xF1o": 25
+  "int_da\xF1o": 30
   int_balas: 4
-  int_cargadores: 10
+  int_cargadores: 14
   int_balasMax: 6
   int_balasMaxFin: 6
-  int_cargadoresMax: 10
-  int_cargadoresMaxFin: 10
+  int_cargadoresMax: 14
+  int_cargadoresMaxFin: 14
   int_nivelArma: 1
   bool_automatica: 0
   AC_sonidoDisparo: {fileID: 8300000, guid: 99f87590e993d3044b33a906f5c3c311, type: 3}
