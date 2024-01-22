@@ -15,8 +15,8 @@ public class ArmaScript : MonoBehaviour
     private ControladorJugador controlador_Jugador;
     private Inventario inventario;
 
-    private AudioSource AS_sonidoDisparo;
-    private AudioSource AS_sonidoRecarga;
+    internal AudioSource AS_sonidoDisparo;
+    internal AudioSource AS_sonidoRecarga;
 
     private Animator animator;
 
@@ -185,7 +185,8 @@ public class ArmaScript : MonoBehaviour
 
     public void Disparar()
     {
-        arma.disparo(camara);
+
+        arma.disparo(GetComponentInParent<Camera>());
         disparando = true;
     }
 
@@ -212,5 +213,30 @@ public class ArmaScript : MonoBehaviour
     internal void ponerCerrojo()
     {
         arma.ponerCerrojo();
+    }
+
+    public AudioSource devolverAudioSourceDisparo()
+    {
+        return AS_sonidoDisparo;
+    }
+
+    public AudioSource devolverAudioSourceRecarga()
+    {
+        return AS_sonidoRecarga;
+    }
+
+    internal ControladorJugador devolverControladorJugador()
+    {
+        return controlador_Jugador;
+    }
+
+    internal ControladorPartida devolverControladorPartida()
+    {
+        return controlador_Partida;
+    }
+
+    internal ControladorUI devolverControladorUI()
+    {
+        return controlador_UI;
     }
 }

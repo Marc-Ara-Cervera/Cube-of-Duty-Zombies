@@ -145,7 +145,7 @@ public class ZombieScript : MonoBehaviour
                 Instantiate(potenciadores[Random.RandomRange(0,3)], posicionPotenciador.transform.position, Quaternion.identity);
             }
             Destroy(gameObject);
-            controlador_Partida.sumarPuntos(50);
+            controlador_Partida.sumarPuntos(75);
             controlador_Partida.zombiesActuales -= 1;
 
         }

@@ -64,16 +64,16 @@ public class ControladorPartida : MonoBehaviour
 
     public void activarCajaAleatoria(int? numCaja)
     {
-        int numAleatorio = Random.Range(0, GO_cajasM.Length);
+        int numAleatorio = Random.Range(0, GO_cajasM.Length-1);
         if (!numCaja.IsUnityNull())
         {
             while (numAleatorio == numCaja)
             {
-                numAleatorio = Random.Range(0, GO_cajasM.Length);
+                numAleatorio = Random.Range(0, GO_cajasM.Length-1);
             }
         }
         
-        for (int i = 0; i < GO_cajasM.Length; i++)
+        for (int i = 0; i < GO_cajasM.Length-1; i++)
         {
             if(i == numAleatorio)
             {
@@ -245,34 +245,38 @@ public class ControladorPartida : MonoBehaviour
         
     }
 
+    public void EmpezarCorrutinaDP()
+    {
+        StopCoroutine(doblePuntuacion());
+        StartCoroutine(doblePuntuacion());
+    }
+
+    public void EmpezarCorrutinaIK()
+    {
+        StopCoroutine(BajaInstantanea());
+        StartCoroutine(BajaInstantanea());
+    }
+
     //Partida
-    internal void doblePuntuacion()
+    IEnumerator doblePuntuacion()
     {
         controlador_UI.ImgDPActivo(true);
         mult_Puntuacion = 2;
-        Invoke("cancelarDoblePuntuacion", 30);
-    }
-
-    //Partida
-    internal void cancelarDoblePuntuacion()
-    {
+        yield return new WaitForSeconds(30f);
         controlador_UI.ImgDPActivo(false);
         mult_Puntuacion = 1;
         AS_FinPotenciador.Play();
-
+        yield return null;
     }
 
     //Partida
-    internal void bajaInstantanea()
+    IEnumerator BajaInstantanea()
     {
         controlador_UI.ImgIKActivo(true);
         mult_Daño = 1000;
-        Invoke("cancelarBajaInstantanea", 30);
-    }
-
-    //Partida
-    internal void cancelarBajaInstantanea()
-    {
+        Debug.Log("Esperar");
+        yield return new WaitForSeconds(30f);
+        Debug.Log("Fin de espera");
         controlador_UI.ImgIKActivo(false);
         if (dtScript.comprado)
         {
@@ -284,6 +288,7 @@ public class ControladorPartida : MonoBehaviour
         }
         
         AS_FinPotenciador.Play();
+        yield return null;
     }
 
     internal void municionMaxima()
@@ -310,7 +315,7 @@ public class ControladorPartida : MonoBehaviour
 
     internal int getNumCaja(GameObject caja)
     {
-        for (int i = 0; i < GO_cajasM.Length; i++)
+        for (int i = 0; i < GO_cajasM.Length - 1; i++)
         {
             if (caja == GO_cajasM[i])
             {

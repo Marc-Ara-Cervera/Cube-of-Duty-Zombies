@@ -51,13 +51,11 @@ public class Bonificaciones : MonoBehaviour
             }
             else if (this.name.Contains("DoblePuntuación"))
             {
-                controlador_Partida.doblePuntuacion();
-
+                controlador_Partida.EmpezarCorrutinaDP();
             }
             else if (this.name.Contains("BajaInstantanea"))
             {
-                controlador_Partida.bajaInstantanea();
-
+                controlador_Partida.EmpezarCorrutinaIK();
             }
 
             AS_Potenciador.clip = sonidoCoger;

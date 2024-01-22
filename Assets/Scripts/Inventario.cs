@@ -76,6 +76,8 @@ public class Inventario : MonoBehaviour
             Instantiate(armaAequipar, this.transform).SetActive(true);
             armaAequipar.GetComponent<ArmaScript>().getArma().setEquipada(true);
             armaEquipada.GetComponent<ArmaScript>().getArma().setEquipada(false);
+            armaAequipar.GetComponent<ArmaScript>().getArma().definirAudioSources(armaEquipada.GetComponent<ArmaScript>().devolverAudioSourceDisparo(), armaEquipada.GetComponent<ArmaScript>().devolverAudioSourceRecarga());
+            armaAequipar.GetComponent<ArmaScript>().getArma().definirControladores(armaEquipada.GetComponent<ArmaScript>().devolverControladorJugador(), armaEquipada.GetComponent<ArmaScript>().devolverControladorPartida(), armaEquipada.GetComponent<ArmaScript>().devolverControladorUI());
             Destroy(armaEquipada);
             controladorUI.cambiarTxtBalas(armaAequipar.GetComponent<ArmaScript>().getArma().getBalas(), armaAequipar.GetComponent<ArmaScript>().getArma().getCargadores());
         }

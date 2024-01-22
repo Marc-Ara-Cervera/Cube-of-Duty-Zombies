@@ -1,7 +1,9 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class HitBoxCaja : MonoBehaviour
 {
@@ -165,12 +167,9 @@ public class HitBoxCaja : MonoBehaviour
 
     public void cajaActivada(bool bol)
     {
-        try
-        {
-            cajaActiva = bol;
-            animator.SetBool("Desactivada", !cajaActiva);
-        }
-        catch {}
+        animator = GetComponent<Animator>();
+        cajaActiva = bol;
+        animator.SetBool("Desactivada", !cajaActiva);
     }
 
     internal int getNumCaja()
