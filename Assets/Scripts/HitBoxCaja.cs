@@ -107,20 +107,28 @@ public class HitBoxCaja : MonoBehaviour
 
         if (armaAequipar.GetComponent<ArmaScript>().getArma().getNombre().Equals("Osito"))
         {
-            StopCoroutine(desaparecerArma());
+            if (!desapArma.IsUnityNull())
+            {
+                StopCoroutine(desapArma);
+            }
             animator.SetBool("Desaparecer", true);
             inventario.refrescarMunicion();
         }
         else
         {
-            StopCoroutine(desaparecerArma());
+            if (!desapArma.IsUnityNull())
+            {
+                StopCoroutine(desapArma);
+            }
             animator.SetBool("Esperar", true);
             esperando = true;
             ocupado = false;
             inventario.refrescarMunicion();
-            StartCoroutine(desaparecerArma());
+            desapArma = StartCoroutine(desaparecerArma());
         }
     }
+
+    Coroutine desapArma;
 
     IEnumerator desaparecerArma()
     {
@@ -137,7 +145,10 @@ public class HitBoxCaja : MonoBehaviour
 
     private void CogerArma()
     {
-        StopCoroutine(desaparecerArma());
+        if (!desapArma.IsUnityNull())
+        {
+            StopCoroutine(desapArma);
+        }
         animator.SetBool("Esperar", false);
         esperando = false;
         ocupado = true;

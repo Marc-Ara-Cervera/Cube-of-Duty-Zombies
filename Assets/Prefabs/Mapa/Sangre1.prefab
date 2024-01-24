@@ -247,7 +247,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7007
+  m_VersionIndex: 7010
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []

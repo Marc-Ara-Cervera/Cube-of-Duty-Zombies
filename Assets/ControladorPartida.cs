@@ -66,16 +66,16 @@ public class ControladorPartida : MonoBehaviour
 
     public void activarCajaAleatoria(int? numCaja)
     {
-        int numAleatorio = Random.Range(0, GO_cajasM.Length-1);
+        int numAleatorio = Random.Range(0, GO_cajasM.Length);
         if (!numCaja.IsUnityNull())
         {
             while (numAleatorio == numCaja)
             {
-                numAleatorio = Random.Range(0, GO_cajasM.Length-1);
+                numAleatorio = Random.Range(0, GO_cajasM.Length);
             }
         }
         
-        for (int i = 0; i < GO_cajasM.Length-1; i++)
+        for (int i = 0; i < GO_cajasM.Length; i++)
         {
             if(i == numAleatorio)
             {
