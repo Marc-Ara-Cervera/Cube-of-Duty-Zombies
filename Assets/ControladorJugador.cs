@@ -33,7 +33,7 @@ public class ControladorJugador : MonoBehaviour
         
         if (!controlador_Partida.pausa)
         {
-            if (cont_curación >= 6)
+            if (cont_curación >= 5)
             {
                 StartCoroutine(curarCoroutine());
             }

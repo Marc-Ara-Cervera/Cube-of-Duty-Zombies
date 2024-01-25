@@ -55,7 +55,7 @@ public class StaminUp : MonoBehaviour
 
     private void comprar()
     {
-        controlador_Jugador.mult_velocidad = 1.7f;
+        controlador_Jugador.mult_velocidad = 1.55f;
         controlador_Partida.activarVentaja(imagenVentaja);
 
         comprado = true;
