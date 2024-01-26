@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 3203527912691982412}
   - component: {fileID: 7217445272900098028}
   - component: {fileID: 7549701604212305743}
-  - component: {fileID: 5757042880359012056}
   - component: {fileID: 2851630109765413587}
+  - component: {fileID: 5757042880359012056}
   m_Layer: 0
   m_Name: Zona
   m_TagString: Untagged
@@ -85,6 +85,19 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2851630109765413587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910026368087095090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d74ad409684a7c84a8b091dde3053706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jugadorDentro: 0
 --- !u!65 &5757042880359012056
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -106,16 +119,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 37.167103, y: 14.002933, z: 30.235743}
   m_Center: {x: 2.281973, y: -1.0333467, z: 6.8802824}
---- !u!114 &2851630109765413587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 910026368087095090}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d74ad409684a7c84a8b091dde3053706, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  jugadorDentro: 0
