@@ -56,7 +56,7 @@ public class ControladorPartida : MonoBehaviour
         AS_FinPotenciador = GameObject.Find("AS_FinPotenciador").GetComponent<AudioSource>();
         AS_GameOver = GameObject.Find("AS_GameOver").GetComponent <AudioSource>();
         AS_InicioRonda = GameObject.Find("AS_Inicio").GetComponent<AudioSource>();
-        int_puntos = 0;
+        int_puntos = 500;
         GO_cajasM = GameObject.FindGameObjectsWithTag("Caja misteriosa");
 
         //Decidir caja
