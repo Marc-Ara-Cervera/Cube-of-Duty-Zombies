@@ -17,6 +17,7 @@ public class Arma : ScriptableObject {
     public int int_cargadoresMaxFin;
     public int int_nivelArma;
     public bool bool_automatica;
+    public int precio;
 
     private bool equipada;
 

@@ -13,53 +13,64 @@ public class CameraRotation : MonoBehaviour
     private float VRotation = 0.0f;
     public Object jugador;
     public ControladorPartida controlador_Partida;
-    public DynamicJoystick joystick;
+    public DynamicJoystick joystickI;
+    public DynamicJoystick joystickD;
     void Start()
     {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (controlador_Partida.pausa)
+        Debug.Log(Input.touchSupported);
+        if (Input.touchSupported == true)
         {
-
+            joystickI.gameObject.SetActive(true);
+            joystickD.gameObject.SetActive(true);
         }
         else
         {
-            if (Input.GetJoystickNames().Length > 0)
+            joystickI.gameObject.SetActive(false);
+            joystickD.gameObject.SetActive(false);
+        }
+
+        // Update is called once per frame
+        void Update()
+        {
+            if (controlador_Partida.pausa)
             {
-                VRotation -= sensV * Input.GetAxis("Joystick 1");
-                Debug.Log(Input.GetAxis("Joystick 1"));
+
             }
             else
             {
-                HRotation += sensH * Input.GetAxis("Mouse X");
-                VRotation -= sensV * Input.GetAxis("Mouse Y");
-            }
+                if (Input.touchSupported == true)
+                {
+                    VRotation -= sensV * joystickD.Vertical;
+                    HRotation += sensH * joystickD.Horizontal;
+                }
+                else
+                {
+                    HRotation += sensH * Input.GetAxis("Mouse X");
+                    VRotation -= sensV * Input.GetAxis("Mouse Y");
+                }
 
-            //if (Input.mousePresent)
-            //{
-            //    HRotation += sensH * Input.GetAxis("Mouse X");
-            //    VRotation -= sensV * Input.GetAxis("Mouse Y");
-            //}
-            //else
-            //{
-            //    HRotation += sensH * joystick.Horizontal;
-            //    VRotation -= sensV * joystick.Vertical;
-            //}
+                //if (Input.mousePresent)
+                //{
+                //    HRotation += sensH * Input.GetAxis("Mouse X");
+                //    VRotation -= sensV * Input.GetAxis("Mouse Y");
+                //}
+                //else
+                //{
+                //    HRotation += sensH * joystick.Horizontal;
+                //    VRotation -= sensV * joystick.Vertical;
+                //}
 
-            if (VRotation > 50)
-            {
-                VRotation = 50;
-            }
-            else if (VRotation < -50)
-            {
-                VRotation = -50;
-            }
+                if (VRotation > 50)
+                {
+                    VRotation = 50;
+                }
+                else if (VRotation < -50)
+                {
+                    VRotation = -50;
+                }
 
-            transform.eulerAngles = new Vector3(VRotation, HRotation, 0.0f);
+                transform.eulerAngles = new Vector3(VRotation, HRotation, 0.0f);
+            }
         }
     }
 }

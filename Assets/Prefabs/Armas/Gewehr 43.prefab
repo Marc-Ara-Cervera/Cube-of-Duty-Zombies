@@ -97,7 +97,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: dadc749398a6ddf49a57cb3200323e35, type: 2}
+  - {fileID: 2100000, guid: 6c55314ed6c06484289e6b2985b64be0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -166,9 +166,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   arma: {fileID: 11400000, guid: e266cf8803e3d914f9a6c9aa449f3435, type: 2}
-  controlador_UI: {fileID: 0}
-  controlador_Partida: {fileID: 0}
-  controlador_Jugador: {fileID: 0}
 --- !u!95 &5419770273701757371
 Animator:
   serializedVersion: 5
@@ -251,7 +248,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: dadc749398a6ddf49a57cb3200323e35, type: 2}
+  - {fileID: 2100000, guid: 3a4e60065aa9c634f9232c10584fa424, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -334,7 +331,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: dadc749398a6ddf49a57cb3200323e35, type: 2}
+  - {fileID: 2100000, guid: f09ba0f31f7820047b307779a28615aa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -417,7 +414,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: dadc749398a6ddf49a57cb3200323e35, type: 2}
+  - {fileID: 2100000, guid: 2a8dcc6ed00c18c448623bcaad29d2d2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -500,7 +497,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: dadc749398a6ddf49a57cb3200323e35, type: 2}
+  - {fileID: 2100000, guid: 92f352895dd5eb4439000eb634697331, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

@@ -22,6 +22,7 @@ MonoBehaviour:
   int_cargadoresMaxFin: 12
   int_nivelArma: 1
   bool_automatica: 0
+  precio: 500
   AC_sonidoDisparo: {fileID: 8300000, guid: 80527120c2826aa4697ebefbed9a01b0, type: 3}
   AC_quitarCargador: {fileID: 8300000, guid: dc9618a44189349428734492d0b2728b, type: 3}
   AC_ponerCargador: {fileID: 8300000, guid: 2cfe0d7d76e4b05498544911530ceb95, type: 3}

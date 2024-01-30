@@ -16,6 +16,8 @@ public class Movimiento : MonoBehaviour
     public ControladorPartida controlador_Partida;
     public ControladorJugador controlador_Jugador;
     public Boolean corriendo = false;
+    public DynamicJoystick joystickI;
+    public DynamicJoystick joystickD;
     void Start()
     {
         t_camara = camara.transform;
@@ -54,12 +56,12 @@ public class Movimiento : MonoBehaviour
             if (!cc.isGrounded)
                 v_vertical += Physics.gravity * Time.deltaTime;
 
-            if(Input.GetJoystickNames().Length > 0)
+            if (Input.touchSupported == true)
             {
                 //Rotación y Movimiento
                 transform.rotation = new Quaternion(0, t_camara.rotation.y, 0, t_camara.rotation.w);
                 Vector3 vector_movimiento;
-                vector_movimiento = new Vector3(Input.GetAxis("Joystick 1"), 0, Input.GetAxis("Vertical"));
+                vector_movimiento = new Vector3(joystickI.Horizontal, 0, joystickI.Vertical);
                 cc.Move((transform.TransformVector(vector_movimiento) * controlador_Jugador.float_velocidadFinal * Time.deltaTime) + v_vertical);
             }
             else

@@ -50,8 +50,6 @@ public class ControladorPartida : MonoBehaviour
 
     void Start()
     {
-        //Debug.Log(Input.touchSupported);
-
         inventario = GO_Arma.GetComponent<Inventario>();
         AS_FinPotenciador = GameObject.Find("AS_FinPotenciador").GetComponent<AudioSource>();
         AS_GameOver = GameObject.Find("AS_GameOver").GetComponent <AudioSource>();
