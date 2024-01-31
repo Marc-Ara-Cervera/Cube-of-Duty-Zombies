@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Juggernog : MonoBehaviour
 {
@@ -11,13 +12,14 @@ public class Juggernog : MonoBehaviour
     private AudioSource audioSource;
     public AudioClip[] audiosCompra;
     public Sprite imagenVentaja;
-
+    private PlayerInput playerInput;
     public int coste;
     public string nombre;
     void Start()
     {
         controlador_Jugador = GameObject.Find("Jugador").GetComponent<ControladorJugador>();
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -29,7 +31,7 @@ public class Juggernog : MonoBehaviour
             if (!comprado)
             {
                 controlador_Partida.textoParaComprar(nombre, coste, false);
-                if (Input.GetKeyDown(KeyCode.E))
+                if (playerInput.actions["Interactuar"].WasPressedThisFrame())
                 {
                     if (controlador_Partida.int_puntos >= coste)
                     {

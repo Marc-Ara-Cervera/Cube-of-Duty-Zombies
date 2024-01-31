@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Animations;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.OnScreen;
 
 public class Movimiento : MonoBehaviour
 {
-    public float velocidad = 7;
+    public float velocidad = 8;
     public CharacterController cc;
     public GameObject camara;
     private Transform t_camara;
@@ -16,22 +18,25 @@ public class Movimiento : MonoBehaviour
     public ControladorPartida controlador_Partida;
     public ControladorJugador controlador_Jugador;
     public Boolean corriendo = false;
-    public DynamicJoystick joystickI;
-    public DynamicJoystick joystickD;
+    public OnScreenStick joystickI;
+    public OnScreenStick joystickD;
+    internal PlayerInput playerInput;
     void Start()
     {
         t_camara = camara.transform;
+        playerInput = GetComponent<PlayerInput>();
     }
 
     void Update()
     {
         if (!(controlador_Partida.boolgameOver || controlador_Partida.pausa))
         {
-            if (Input.GetKeyDown(KeyCode.LeftShift) && corriendo == false)
+            if (playerInput.actions["Correr"].WasPressedThisFrame())
             {
-                corriendo = true;
+                corriendo = !corriendo;
             }
-            else if (Input.GetKeyUp(KeyCode.LeftShift) && corriendo == true)
+
+            if (playerInput.actions["Movimiento"].ReadValue<Vector2>() == new Vector2(0, 0))
             {
                 corriendo = false;
             }
@@ -39,44 +44,24 @@ public class Movimiento : MonoBehaviour
             //Ajustar velocidad al correr
             if (corriendo)
             {
-                if ((Input.GetAxis("Horizontal") != 0 && (Input.GetAxis("Vertical") != 0)))
-                    velocidad = 6;
-                else
-                    velocidad = 7;
+                velocidad = 6;
             }
             else
             {
-                if ((Input.GetAxis("Horizontal") != 0 && (Input.GetAxis("Vertical") != 0)))
-                    velocidad = 3;
-                else
-                    velocidad = 4;
+                velocidad = 3;
             }
 
             //Colisión con el suelo
             if (!cc.isGrounded)
+            {
                 v_vertical += Physics.gravity * Time.deltaTime;
-
-            if (Input.touchSupported == true)
-            {
-                //Rotación y Movimiento
-                transform.rotation = new Quaternion(0, t_camara.rotation.y, 0, t_camara.rotation.w);
-                Vector3 vector_movimiento;
-                vector_movimiento = new Vector3(joystickI.Horizontal, 0, joystickI.Vertical);
-                cc.Move((transform.TransformVector(vector_movimiento) * controlador_Jugador.float_velocidadFinal * Time.deltaTime) + v_vertical);
-            }
-            else
-            {
-                //Rotación y Movimiento
-                transform.rotation = new Quaternion(0, t_camara.rotation.y, 0, t_camara.rotation.w);
-                Vector3 vector_movimiento;
-                vector_movimiento = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
-                cc.Move((transform.TransformVector(vector_movimiento) * controlador_Jugador.float_velocidadFinal * Time.deltaTime) + v_vertical);
             }
 
-            
-
+            //Rotación y Movimiento
+            transform.rotation = new Quaternion(0, t_camara.rotation.y, 0, t_camara.rotation.w);
+            Vector3 vector_movimiento;
+            vector_movimiento = new Vector3(playerInput.actions["Movimiento"].ReadValue<Vector2>().x, 0, playerInput.actions["Movimiento"].ReadValue<Vector2>().y);
+            cc.Move((transform.TransformVector(vector_movimiento) * controlador_Jugador.float_velocidadFinal * Time.deltaTime) + v_vertical);
         }
     }
-        
-
 }

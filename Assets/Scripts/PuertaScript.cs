@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PuertaScript : MonoBehaviour
 {
@@ -9,12 +10,14 @@ public class PuertaScript : MonoBehaviour
     private Animator anim_puerta;
     private AudioSource audioSource;
     public AudioClip[] audiosCompra;
+    private PlayerInput playerInput;
 
     public int coste;
     void Start()
     {
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         audioSource = GetComponent<AudioSource>();
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
         anim_puerta = this.GetComponentInChildren<Animator>();
     }
 
@@ -26,7 +29,7 @@ public class PuertaScript : MonoBehaviour
             if (!comprado)
             {
                 controlador_Partida.textoParaComprar("", coste, true);
-                if (Input.GetKeyDown(KeyCode.E))
+                if (playerInput.actions["Interactuar"].WasPressedThisFrame())
                 {
                     if (controlador_Partida.int_puntos >= coste)
                     {

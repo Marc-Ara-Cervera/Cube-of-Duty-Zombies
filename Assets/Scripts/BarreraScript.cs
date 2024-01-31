@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class BarreraScript : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class BarreraScript : MonoBehaviour
     public float vida;
     private float vidaPorMadera;
     public bool destruida = false;
+    private PlayerInput playerInput;
 
     public AudioClip[] audiosRomper;
     public AudioClip audioReparación;
@@ -28,6 +30,8 @@ public class BarreraScript : MonoBehaviour
         vida = 200;
         maderas = getMaderas();
         vidaPorMadera = vida / maderas.Length;
+
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
     }
 
     private GameObject[] getMaderas()
@@ -84,11 +88,11 @@ public class BarreraScript : MonoBehaviour
         if (other.CompareTag("Player") && vida < 200)
         {
             controladorUI.textoReparar(true);
-            if (Input.GetKey(KeyCode.E) && reparable)
+            if (playerInput.actions["Interactuar"].IsPressed() && reparable)
             {
                 StartCoroutine(reparacion());
             }
-            if (Input.GetKeyUp(KeyCode.E))
+            if (playerInput.actions["Interactuar"].WasReleasedThisFrame())
             {
                 audioSource.Stop();
             }

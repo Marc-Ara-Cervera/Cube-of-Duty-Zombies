@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class armaParedScript : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class armaParedScript : MonoBehaviour
     public AudioClip[] audiosCompra;
     public ArmaScript armaScript;
     public GameObject armaGameObject;
+    private PlayerInput playerInput;
 
     // Start is called before the first frame update
     void Start()
@@ -22,6 +24,7 @@ public class armaParedScript : MonoBehaviour
         controladorPartida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         arma = GameObject.Find("Arma");
         inventario = arma.GetComponent<Inventario>();
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -45,7 +48,7 @@ public class armaParedScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            if (Input.GetKeyDown(KeyCode.E))
+            if (playerInput.actions["Interactuar"].WasPressedThisFrame())
             {
                 if (controladorPartida.int_puntos >= armaScript.getArma().precio)
                 {

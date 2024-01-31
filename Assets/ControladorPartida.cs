@@ -8,6 +8,7 @@ using Cursor = UnityEngine.Cursor;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 using Unity.VisualScripting;
+using UnityEngine.InputSystem;
 
 public class ControladorPartida : MonoBehaviour
 {
@@ -43,6 +44,7 @@ public class ControladorPartida : MonoBehaviour
     private int vidaZombie = 20;
     private bool vidaSumadaEstaRonda = false;
     private bool corPasarRondaIniciada = false;
+    private PlayerInput playerInput;
      
     private int mult_Puntuacion = 1;
     public int mult_Daño = 1;
@@ -60,6 +62,8 @@ public class ControladorPartida : MonoBehaviour
         //Decidir caja
         activarCajaAleatoria(null);
         inventario.ObtenerEquipada().GetComponent<ArmaScript>().getArma().setEquipada(true);
+
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
     }
 
     public void activarCajaAleatoria(int? numCaja)
@@ -97,7 +101,7 @@ public class ControladorPartida : MonoBehaviour
 
         if (!boolgameOver)
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (playerInput.actions["Pausar"].WasPressedThisFrame())
             {
                 ActPausa();
             }

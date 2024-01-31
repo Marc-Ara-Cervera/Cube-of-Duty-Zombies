@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
 public class HitBoxCaja : MonoBehaviour
@@ -21,6 +22,7 @@ public class HitBoxCaja : MonoBehaviour
     private GameObject armaAequipar;
     private Transform SpawnArma;
     private bool cajaActiva = true;
+    private PlayerInput playerInput;
 
     void Start()
     {
@@ -34,6 +36,7 @@ public class HitBoxCaja : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         animator = GetComponent<Animator>();
         SpawnArma = this.transform.GetChild(5).transform;
+        playerInput = controlador_Jugador.gameObject.GetComponent<PlayerInput>();
     }
 
     void OnTriggerStay(Collider other)
@@ -44,7 +47,7 @@ public class HitBoxCaja : MonoBehaviour
             {
                 controlador_UI.interaccionActivo(true);
                 controlador_UI.cambiarTxtInteraccion("pulsa E para equipar " + armaAequipar.GetComponent<ArmaScript>().getArma().getNombre());
-                if (Input.GetKeyDown(KeyCode.E))
+                if (playerInput.actions["Interactuar"].WasPressedThisFrame())
                 {
                     CogerArma();
                 }
@@ -53,7 +56,7 @@ public class HitBoxCaja : MonoBehaviour
             {
                 controlador_UI.interaccionActivo(true);
                 controlador_Partida.textoParaComprar("un arma aleatoria", 950, false);
-                if (Input.GetKeyDown(KeyCode.E))
+                if (playerInput.actions["Interactuar"].WasPressedThisFrame())
                 {
                     if (controlador_Partida.int_puntos >= 950)
                     {

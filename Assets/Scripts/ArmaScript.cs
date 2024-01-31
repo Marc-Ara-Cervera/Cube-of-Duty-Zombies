@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class ArmaScript : MonoBehaviour
@@ -20,6 +21,8 @@ public class ArmaScript : MonoBehaviour
 
     private Animator animator;
 
+    private PlayerInput playerInput;
+
     private bool disparando = false;
     private bool recargando = false;
 
@@ -27,6 +30,7 @@ public class ArmaScript : MonoBehaviour
     void Start()
     {
         camara = GetComponentInParent<Camera>();
+        playerInput = GetComponentInParent<PlayerInput>();
         AS_sonidoDisparo = GameObject.Find("SonidoDisparo").GetComponent<AudioSource>();
         AS_sonidoRecarga = GameObject.Find("SonidoRecarga").GetComponent<AudioSource>();
         controlador_Jugador = GetComponentInParent<ControladorJugador>();
@@ -84,7 +88,7 @@ public class ArmaScript : MonoBehaviour
                 {
                     if (!disparando && !recargando)
                     {
-                        if ((Input.GetKeyDown(KeyCode.Mouse0) && arma.getBalas() > 0))
+                        if (playerInput.actions["Disparar"].WasPressedThisFrame() && arma.getBalas() > 0)
                         {
                             try
                             {
@@ -96,7 +100,7 @@ public class ArmaScript : MonoBehaviour
                             }
                             catch { }
                         }
-                        else if ((Input.GetKeyDown(KeyCode.Mouse0) && arma.getBalas() <= 0))
+                        else if (playerInput.actions["Disparar"].WasPressedThisFrame() && arma.getBalas() <= 0)
                         {
                             recargar();
                         }
@@ -107,7 +111,7 @@ public class ArmaScript : MonoBehaviour
                 {
                     if (!disparando && !recargando)
                     {
-                        if ((Input.GetKey(KeyCode.Mouse0) && arma.getBalas() > 0))
+                        if (playerInput.actions["Disparar"].IsPressed() && arma.getBalas() > 0)
                         {
                             try
                             {
@@ -119,11 +123,11 @@ public class ArmaScript : MonoBehaviour
                             }
                             catch {}
                         }
-                        else if ((Input.GetKey(KeyCode.Mouse0) && arma.getBalas() <= 0))
+                        else if (playerInput.actions["Disparar"].WasPressedThisFrame() && arma.getBalas() <= 0)
                         {
                             recargar();
                         }
-                        else if ((Input.GetKey(KeyCode.Mouse0) && arma.getBalas() <= 0))
+                        else if (playerInput.actions["Disparar"].WasReleasedThisFrame() && arma.getBalas() <= 0)
                         {
                             arma.stopSonidoDisparo();
                         }
@@ -134,14 +138,14 @@ public class ArmaScript : MonoBehaviour
                     }
                 }
 
-                if (Input.GetKeyDown(KeyCode.Mouse0) && arma.int_balas > 0 && arma.bool_automatica)
+                if (playerInput.actions["Disparar"].WasPressedThisFrame() && arma.int_balas > 0 && arma.bool_automatica)
                 {
                     AS_sonidoDisparo.Stop();
                     disparando = false;
                 }
 
                 //Recargar
-                if (Input.GetKeyDown(KeyCode.R) && !Input.GetKeyDown(KeyCode.Mouse0) && !disparando && !recargando)
+                if (playerInput.actions["Recargar"].WasPressedThisFrame() && !playerInput.actions["Disparar"].WasPressedThisFrame() && !disparando && !recargando)
                 {
                     recargar();
                 }

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Inventario : MonoBehaviour
 {
@@ -10,11 +11,13 @@ public class Inventario : MonoBehaviour
     private ControladorUI controladorUI;
     private ControladorJugador controladorJugador;
     public bool bool_permitirCambioArma;
+    private PlayerInput playerInput;
 
     private void Start()
     {
         controladorUI = GameObject.Find("ControladorPartida").GetComponent<ControladorUI>();
         controladorJugador = GameObject.Find("Jugador").GetComponent<ControladorJugador>();
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
         if (ObtenerArmas().Length < 2)
         {
             bool_permitirCambioArma = false;
@@ -23,7 +26,7 @@ public class Inventario : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Q) && bool_permitirCambioArma && !controladorJugador.ocupado)
+        if (playerInput.actions["CambiarArma"].WasPressedThisFrame() && bool_permitirCambioArma && !controladorJugador.ocupado)
         {
             CambiarArmaEquipada();
         }

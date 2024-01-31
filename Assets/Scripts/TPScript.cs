@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class TPScript : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class TPScript : MonoBehaviour
     private Transform puntoTP;
     private bool activo = false;
     private bool jugadorDentro = false;
+    private PlayerInput playerInput;
 
     public AudioClip[] audiosTeletransporte;
     //0 activar
@@ -28,6 +30,7 @@ public class TPScript : MonoBehaviour
         controladorPartida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();    
         controladorUI = controladorPartida.gameObject.GetComponent<ControladorUI>();
         audioSource = GetComponent<AudioSource>();
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
         teletransportadores = eliminarEste();
         puntoTP = gameObject.transform.parent.transform.GetChild(1).transform;
     }
@@ -64,7 +67,7 @@ public class TPScript : MonoBehaviour
     {
         if (controladorPartida.electricidadActivada && other.CompareTag("Player") && !activo)
         {
-            if (Input.GetKeyDown(KeyCode.E))
+            if (playerInput.actions["Interactuar"].WasPressedThisFrame())
             {
                 StartCoroutine(activar());
             }

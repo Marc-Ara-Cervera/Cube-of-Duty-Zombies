@@ -17,8 +17,8 @@ LightingSettings:
   m_IndirectOutputScale: 1
   m_UsingShadowmask: 0
   m_BakeBackend: 2
-  m_LightmapMaxSize: 1024
-  m_BakeResolution: 30
+  m_LightmapMaxSize: 4096
+  m_BakeResolution: 150
   m_Padding: 4
   m_LightmapCompression: 0
   m_AO: 1
@@ -40,13 +40,13 @@ LightingSettings:
   m_FinalGatherFiltering: 1
   m_PVRCulling: 0
   m_PVRSampling: 1
-  m_PVRDirectSampleCount: 256
+  m_PVRDirectSampleCount: 2048
   m_PVRSampleCount: 2048
   m_PVREnvironmentSampleCount: 2048
   m_PVREnvironmentReferencePointCount: 2048
-  m_LightProbeSampleCountMultiplier: 30
+  m_LightProbeSampleCountMultiplier: 50
   m_PVRBounces: 100
-  m_PVRMinBounces: 1
+  m_PVRMinBounces: 0
   m_PVREnvironmentImportanceSampling: 0
   m_PVRFilteringMode: 1
   m_PVRDenoiserTypeDirect: 0

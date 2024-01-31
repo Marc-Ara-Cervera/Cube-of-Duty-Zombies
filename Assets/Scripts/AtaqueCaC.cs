@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class AtaqueCaC : MonoBehaviour
 {
@@ -16,17 +17,20 @@ public class AtaqueCaC : MonoBehaviour
     public AudioClip cuchilloAcierto;
     public AudioClip cuchilloFallo;
 
+    private PlayerInput playerInput;
+
     // Start is called before the first frame update
     void Start()
     {
         controladorJugador = GameObject.Find("Jugador").GetComponent<ControladorJugador>();
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
         quitarCuchillo();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F) && temporizadorAtaque <= 0 && !(Input.GetKey(KeyCode.Mouse0)) && !controladorJugador.ocupado)
+        if (playerInput.actions["Acuchillar"].WasPressedThisFrame() && temporizadorAtaque <= 0 && !(playerInput.actions["Disparar"].WasPressedThisFrame()) && !controladorJugador.ocupado)
         {
             GO_Arma.SetActive(false);
             mrCuchillo.enabled = true;

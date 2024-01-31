@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PackAPunch : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class PackAPunch : MonoBehaviour
     private Inventario inventario;
     private GameObject puerta;
     private AudioSource audioSource;
+    private PlayerInput playerInput;
     public AudioClip[] audiosCompra;
     //0 terminado
     //1 denegado
@@ -22,6 +24,7 @@ public class PackAPunch : MonoBehaviour
         inventario = GameObject.Find("Arma").GetComponent<Inventario>();
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         audioSource = GetComponent<AudioSource>();
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
     }
 
     void OnTriggerStay(Collider other)
@@ -41,7 +44,7 @@ public class PackAPunch : MonoBehaviour
                     }
 
                     controlador_Partida.textoParaComprar(nombre, coste, false);
-                    if (Input.GetKeyDown(KeyCode.E))
+                    if (playerInput.actions["Interactuar"].WasPressedThisFrame())
                     {
                         if (inventario.ObtenerArmaScript(inventario.ObtenerEquipada()).getArma().getNivelArma() == 2)
                         {

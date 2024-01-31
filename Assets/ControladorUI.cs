@@ -1,9 +1,10 @@
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
@@ -30,8 +31,12 @@ public class ControladorUI : MonoBehaviour
 
     public Image[] imagenesVentajas;
 
+    public GameObject[] controlesMovil;
+
     public ControladorPartida controlador_Partida;
     public ControladorJugador controlador_Jugador;
+
+    private PlayerInput playerInput;
 
 
     void Start()
@@ -46,11 +51,22 @@ public class ControladorUI : MonoBehaviour
         GO_botonVolverAlMenu.SetActive(false);
         GO_ImgDP.SetActive(false);
         GO_ImgIK.SetActive(false);
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
 
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = 60;
         Screen.SetResolution(1920, 1080, Screen.fullScreen);
         Graphics.activeTier = UnityEngine.Rendering.GraphicsTier.Tier2;
+        Input.multiTouchEnabled = true;
+
+        if (!Input.touchSupported)
+        {
+            foreach (GameObject control in controlesMovil)
+            {
+                control.SetActive(false);
+            }
+        }
+
     }
 
     void Update()

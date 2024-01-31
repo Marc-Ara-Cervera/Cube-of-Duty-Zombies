@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ArmaMovimiento : MonoBehaviour
 {
@@ -10,11 +11,13 @@ public class ArmaMovimiento : MonoBehaviour
     private Vector3 posicionInicial;
     private Vector3 shakeOffset;
     public ControladorPartida controlador_Partida;
+    private Movimiento movimiento;
 
     // Start is called before the first frame update
     void Start()
     {
         posicionInicial = transform.localPosition;
+        movimiento = GameObject.FindGameObjectWithTag("Player").GetComponent<Movimiento>();
     }
 
     // Update is called once per frame
@@ -24,8 +27,8 @@ public class ArmaMovimiento : MonoBehaviour
         {
             ShakeMovimiento();
 
-            corriendo = Input.GetKey(KeyCode.LeftShift) && (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D));
-            caminando = !(Input.GetKey(KeyCode.LeftShift)) && (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D));
+            corriendo = movimiento.corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
+            caminando = !movimiento.corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
         }
     }
 

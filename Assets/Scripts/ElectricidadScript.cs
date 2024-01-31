@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ElectricidadScript : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class ElectricidadScript : MonoBehaviour
     private ControladorUI controladorUI;
     private AudioSource audioSource;
     private GameObject[] puertasElectricas;
-    
+    private PlayerInput playerInput;
     private bool activado = false;
 
     public AudioClip[] audiosElectricidad;
@@ -21,6 +22,7 @@ public class ElectricidadScript : MonoBehaviour
         controladorPartida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         controladorUI = GameObject.Find("ControladorPartida").GetComponent<ControladorUI>();
         puertasElectricas = GameObject.FindGameObjectsWithTag("PuertaElectrica");
+        playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -43,7 +45,7 @@ public class ElectricidadScript : MonoBehaviour
     {
         if (!activado && other.CompareTag("Player"))
         {
-            if (Input.GetKeyDown(KeyCode.E))
+            if (playerInput.actions["Interactuar"].WasPressedThisFrame())
             {
                 StartCoroutine(activar());
             }
