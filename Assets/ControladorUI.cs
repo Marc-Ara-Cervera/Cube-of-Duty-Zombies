@@ -72,6 +72,56 @@ public class ControladorUI : MonoBehaviour
     void Update()
     {
         txt_puntos.text = controlador_Partida.getPuntos() + "";
+
+        if (GO_menuPausa.active)
+        {
+            try
+            {
+                Vector2 cursorPosition = Input.mousePosition;
+                if (playerInput.actions["Camara"].activeControl.ToString().Contains("Mouse"))
+                {
+                    cursorPosition += playerInput.actions["Navegación"].ReadValue<Vector2>() * 1;
+                }
+                else
+                {
+                    cursorPosition += playerInput.actions["Navegación"].ReadValue<Vector2>() * 12;
+                }
+                Mouse.current.WarpCursorPosition(cursorPosition);
+            }
+            catch
+            {}
+
+            if (playerInput.actions["NavegaciónClick"].WasPressedThisFrame())
+            {
+
+                SimulateMouseClick();
+            }
+
+        }
+
+    }
+
+    void SimulateMouseClick()
+    {
+        //// Get the current mouse position
+        //Vector3 mousePosition = Input.mousePosition;
+
+        //// Create a ray from the camera to the mouse position
+        //Ray ray = Camera.main.ScreenPointToRay(mousePosition);
+
+        //// Perform a raycast to check for objects at the mouse position
+        //RaycastHit hit;
+        //if (Physics.Raycast(ray, out hit, 999999, LayerMask.NameToLayer("UI")))
+        //{
+        //    Debug.Log(LayerMask.NameToLayer("UI"));
+        //    // Check if the ray hits a collider
+        //    if (hit.collider != null)
+        //    {
+        //        // Perform actions on the object that was clicked
+        //        hit.collider.gameObject.SendMessage("OnClick", SendMessageOptions.DontRequireReceiver);
+        //        Debug.Log(hit.collider.gameObject.name);
+        //    }
+        //}
     }
 
     internal void menuActivo(bool activo)

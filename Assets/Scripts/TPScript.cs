@@ -16,7 +16,7 @@ public class TPScript : MonoBehaviour
     private Transform puntoTP;
     private bool activo = false;
     private bool jugadorDentro = false;
-    private PlayerInput playerInput;
+    private PlayerInput playerInput;              
 
     public AudioClip[] audiosTeletransporte;
     //0 activar
