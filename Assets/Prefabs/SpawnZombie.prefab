@@ -118,5 +118,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b48566707e3c514f80e31b8e7e7c6c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zombie: {fileID: 7146876983879962917, guid: c13bd662735ed9240a7957e941a4a30a, type: 3}
+  zombie: {fileID: 9096634753024026308, guid: c13bd662735ed9240a7957e941a4a30a, type: 3}
   barrera: {fileID: 0}
+  zona: {fileID: 0}

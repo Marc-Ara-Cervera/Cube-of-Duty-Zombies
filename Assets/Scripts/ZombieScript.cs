@@ -8,17 +8,16 @@ public class ZombieScript : MonoBehaviour
 {
     //public CharacterController zcc;
     public NavMeshAgent nma;
-    public Transform transformJugador;
+    private Transform transformJugador;
     private Transform transformBarrera;
-    public GameObject jugador;
-    public ControladorPartida controlador_Partida;
-    public ControladorJugador controlador_Jugador;
-    public Arma arma;
-    private Vector3 v_vertical;
+    private GameObject jugador;
+    private ControladorPartida controlador_Partida;
+    private ControladorJugador controlador_Jugador;
     private float vida;
     private float tempAtaque = 2;
     public AudioClip[] gruñidos;
-    public AudioSource AudioSource;
+    private AudioSource AudioSource;
+    private Animator animator;
     private float daño;
     public GameObject[] potenciadores;
     public GameObject posicionPotenciador;
@@ -32,7 +31,9 @@ public class ZombieScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        animator = this.GetComponent<Animator>();
         jugador = GameObject.Find("Jugador");
+        AudioSource = this.GetComponentInChildren<AudioSource>();
         controlador_Jugador = jugador.GetComponent<ControladorJugador>();
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         transformJugador = jugador.transform;
@@ -45,36 +46,46 @@ public class ZombieScript : MonoBehaviour
         {
             nma.speed = Random.Range(0.8f, 1);
             daño = Random.Range(13, 15);
+            animator.Play("Caminar");
+            animator.SetBool("Caminar", true);
         }
         else if (controlador_Partida.ronda >= 3 && controlador_Partida.ronda < 6)
         {
             nma.speed = Random.Range(1.5f, 2);
             daño = Random.Range(14, 17);
+            animator.Play("Caminar");
         }
         else if (controlador_Partida.ronda >= 6 && controlador_Partida.ronda < 9)
         {
             nma.speed = Random.Range(2.2f, 3);
             daño = Random.Range(20, 26);
+            animator.Play("Correr");
+            animator.SetBool("Caminar", false) ;
+            animator.SetBool("Correr", true) ;
         }
         else if (controlador_Partida.ronda >= 9 && controlador_Partida.ronda < 12)
         {
             nma.speed = Random.Range(3.2f, 4.2f);
             daño = Random.Range(25, 35);
+            animator.Play("Correr");
         }
         else if (controlador_Partida.ronda >= 12 && controlador_Partida.ronda < 16)
         {
             nma.speed = Random.Range(3.8f, 5);
             daño = Random.Range(30, 40);
+            animator.Play("Correr");
         }
         else if (controlador_Partida.ronda >= 16 && controlador_Partida.ronda < 24)
         {
             nma.speed = Random.Range(4, 6);
             daño = Random.Range(38, 50);
+            animator.Play("Correr");
         }
         else
         {
             nma.speed = Random.Range(5, 9);
             daño = Random.Range(45, 55);
+            animator.Play("Correr");
         }
 
         GSpeed = nma.speed;
@@ -93,50 +104,22 @@ public class ZombieScript : MonoBehaviour
         }
         else
         {
-            nma.speed = GSpeed;
+            if (animator.GetCurrentAnimatorStateInfo(0).IsName("Atacar"))
+            {
+                nma.speed = 0;
+            } 
+            else if (animator.GetCurrentAnimatorStateInfo(0).IsName("Base"))
+            {
+                nma.speed = 0;
+            }
+            else
+            {
+                nma.speed = GSpeed;
+            }
+
             daño = GDaño;
         }
-        //else
-        //{
-        //    //Aumentar la velocidad conforme a la ronda
-        //    if (controlador_Partida.ronda >= 1 && controlador_Partida.ronda < 3)
-        //    {
-        //        nma.speed = Random.Range(0.8f, 1);
-        //        daño = Random.Range(13, 15);
-        //    } 
-        //    else if (controlador_Partida.ronda >= 3 && controlador_Partida.ronda < 6)
-        //    {
-        //        nma.speed = Random.Range(1.5f, 2);
-        //        daño = Random.Range(14, 17);
-        //    }
-        //    else if (controlador_Partida.ronda >= 6 && controlador_Partida.ronda < 9)
-        //    {
-        //        nma.speed = Random.Range(2.2f, 3);
-        //        daño = Random.Range(20, 26);
-        //    }
-        //    else if (controlador_Partida.ronda >= 9 && controlador_Partida.ronda < 12)
-        //    {
-        //        nma.speed = Random.Range(3.2f, 4.2f);
-        //        daño = Random.Range(25, 35);
-        //    }
-        //    else if (controlador_Partida.ronda >= 12 && controlador_Partida.ronda < 16)
-        //    {
-        //        nma.speed = Random.Range(3.8f, 5);
-        //        daño = Random.Range(30, 40);
-        //    }
-        //    else if (controlador_Partida.ronda >= 16 && controlador_Partida.ronda < 24)
-        //    {
-        //        nma.speed = Random.Range(4, 6);
-        //        daño = Random.Range(38, 50);
-        //    }
-        //    else
-        //    {
-        //        nma.speed = Random.Range(5, 9);
-        //        daño = Random.Range(45, 55);
-        //    }
-        //}
         
-
         //Destruir el zombie cuando su vida llegue a 0
         if(vida <= 0)
         {
@@ -162,15 +145,17 @@ public class ZombieScript : MonoBehaviour
                 if (script_barrera.destruida)
                 {
                     perseguirJugador = true;
+                    if(nma.speed > 2)
+                    {
+                        animator.Play("Correr");
+                    }
+                    else
+                    {
+                        animator.Play("Caminar");
+                    }
                 }
             }
-            else
-            {
-
-            }
-            
         }
-
     }
 
     private void gruñir()
@@ -200,6 +185,7 @@ public class ZombieScript : MonoBehaviour
 
     internal float getVelocidad()
     {
+        Debug.Log(nma.gameObject.name);
         return nma.speed;
     }
 
@@ -214,7 +200,7 @@ public class ZombieScript : MonoBehaviour
             }
             else
             {
-                controlador_Jugador.restarVida(daño);
+                StartCoroutine(atacar(true));
                 tempAtaque = 6;
             }
         }else if (other.CompareTag("Barrera") && !(script_barrera.IsUnityNull()))
@@ -228,10 +214,47 @@ public class ZombieScript : MonoBehaviour
             {
                 if (!script_barrera.destruida)
                 {
-                    script_barrera.restarVida(daño);
+                    StartCoroutine(atacar(false));
                     tempAtaque = 6;
                 }
             }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player") && other.CompareTag("Barrera"))
+        {
+            if (nma.speed > 2)
+            {
+                animator.Play("Correr");
+            }
+            else
+            {
+                animator.Play("Caminar");
+            }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            animator.Play("Base");
+        }
+    }
+
+    IEnumerator atacar(bool jugador)
+    {
+        animator.Play("Atacar");
+        yield return new WaitForSeconds(0.45f);
+        if (jugador)
+        {
+            controlador_Jugador.restarVida(daño);
+        }
+        else
+        {
+            script_barrera.restarVida(daño);
         }
     }
 

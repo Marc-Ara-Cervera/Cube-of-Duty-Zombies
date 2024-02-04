@@ -212,6 +212,21 @@ public class ControladorUI : MonoBehaviour
 
     internal void cambiarTxtInteraccion(string texto)
     {
+        if(texto.Contains(" E ")){
+            if (playerInput.currentControlScheme.Equals("Mando"))
+            {
+                string parte1 = texto.Substring(0, texto.IndexOf(" "));
+                string parte2 = texto.Substring(texto.IndexOf(" ") + 2);
+                texto = parte1 + " A" + parte2;
+            }
+            else if (playerInput.currentControlScheme.Equals("Táctil"))
+            {
+                string parte1 = texto.Substring(0, texto.IndexOf(" "));
+                string parte2 = texto.Substring(texto.IndexOf(" ") + 2);
+                texto = parte1 + " LA PANTALLA" + parte2;
+            }
+        }
+
         txt_interacción.text = texto;
     }
 

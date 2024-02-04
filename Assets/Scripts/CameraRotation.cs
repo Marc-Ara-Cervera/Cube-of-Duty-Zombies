@@ -23,6 +23,7 @@ public class CameraRotation : MonoBehaviour
     private PlayerInput playerInput;
     public Slider barraSensivilidad;
     public TMP_Text textoSensibilidad;
+    private float sensBase;
     void Start()
     {
         controlador_UI = GameObject.Find("ControladorPartida").GetComponent<ControladorUI>();
@@ -31,27 +32,23 @@ public class CameraRotation : MonoBehaviour
         controlador_UI.interaccionActivo(true);
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
     }
-        // Update is called once per frame
+
+    // Update is called once per frame
     void Update()
     {
         if (!controlador_Partida.pausa)
         {
-            try
+            if (playerInput.currentControlScheme.Equals("Mando"))
             {
-                if (playerInput.actions["Camara"].activeControl.ToString().Contains("Mouse"))
-                {
-                    sensH = 0.5f * multSensH;
-                    sensV = 0.5f * multSensV;
-                }
-                else
-                {
-                    sensH = 12f * multSensH;
-                    sensV = 12f * multSensV;
-                }
+                sensBase = 20f;
             }
-            catch
+            else
             {
+                sensBase = 0.5f;
             }
+
+            sensH = sensBase * multSensH;
+            sensV = sensBase * multSensV;
 
             HRotation += sensH * playerInput.actions["Camara"].ReadValue<Vector2>().x * Time.deltaTime;
             VRotation -= sensV * playerInput.actions["Camara"].ReadValue<Vector2>().y * Time.deltaTime;
