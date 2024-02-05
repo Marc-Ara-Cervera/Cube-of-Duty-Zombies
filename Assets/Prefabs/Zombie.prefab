@@ -1039,9 +1039,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 2.0004413
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.9947754, z: 0}
 --- !u!135 &6958376772810348176
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1061,8 +1061,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.8008361
-  m_Center: {x: 0.11768198, y: 0.40050793, z: 0}
+  m_Radius: 1.2168586
+  m_Center: {x: 0.0009796619, y: 0.9999325, z: 0.4992967}
 --- !u!95 &1417864511144354255
 Animator:
   serializedVersion: 5

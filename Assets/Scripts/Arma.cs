@@ -110,7 +110,7 @@ public class Arma : ScriptableObject {
         {
             AS_sonidoDisparo.clip = AC_sonidoDisparo;
 
-            RaycastHit[] impacto = Physics.RaycastAll(camara.transform.position, camara.transform.forward, 900f);
+            RaycastHit[] impacto = Physics.RaycastAll(camara.transform.position, camara.transform.forward, 900f, Physics.AllLayers, QueryTriggerInteraction.Ignore);
             playSonidoDisparo();
             restarBalas(1);
 
@@ -118,6 +118,7 @@ public class Arma : ScriptableObject {
             {
                 if (impacto[i].transform.CompareTag("Zombie"))
                 {
+                    Debug.Log(impacto[i].transform.gameObject.name);
                     impacto[i].transform.GetComponent<ZombieScript>().recibirDaño(this.getDaño());
                     break;
                 }

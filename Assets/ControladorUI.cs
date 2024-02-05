@@ -57,7 +57,6 @@ public class ControladorUI : MonoBehaviour
         Application.targetFrameRate = 60;
         Screen.SetResolution(1920, 1080, Screen.fullScreen);
         Graphics.activeTier = UnityEngine.Rendering.GraphicsTier.Tier2;
-        Input.multiTouchEnabled = true;
 
         if (!Input.touchSupported)
         {
@@ -73,31 +72,31 @@ public class ControladorUI : MonoBehaviour
     {
         txt_puntos.text = controlador_Partida.getPuntos() + "";
 
-        if (GO_menuPausa.active)
-        {
-            try
-            {
-                Vector2 cursorPosition = Input.mousePosition;
-                if (playerInput.actions["Camara"].activeControl.ToString().Contains("Mouse"))
-                {
-                    cursorPosition += playerInput.actions["Navegación"].ReadValue<Vector2>() * 1;
-                }
-                else
-                {
-                    cursorPosition += playerInput.actions["Navegación"].ReadValue<Vector2>() * 12;
-                }
-                Mouse.current.WarpCursorPosition(cursorPosition);
-            }
-            catch
-            {}
+        //if (GO_menuPausa.active)
+        //{
+        //    //try
+        //    //{
+        //    //    Vector2 cursorPosition = Input.mousePosition;
+        //    //    if (playerInput.actions["Camara"].activeControl.ToString().Contains("Mouse"))
+        //    //    {
+        //    //        cursorPosition += playerInput.actions["Navegación"].ReadValue<Vector2>() * 1;
+        //    //    }
+        //    //    else
+        //    //    {
+        //    //        cursorPosition += playerInput.actions["Navegación"].ReadValue<Vector2>() * 12;
+        //    //    }
+        //    //    //Mouse.current.WarpCursorPosition(cursorPosition);
+        //    //}
+        //    //catch
+        //    //{}
 
-            if (playerInput.actions["NavegaciónClick"].WasPressedThisFrame())
-            {
+        //    //if (playerInput.actions["NavegaciónClick"].WasPressedThisFrame())
+        //    //{
 
-                SimulateMouseClick();
-            }
+        //    //    SimulateMouseClick();
+        //    //}
 
-        }
+        //}
 
     }
 
