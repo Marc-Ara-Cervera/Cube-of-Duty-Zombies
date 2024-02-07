@@ -1061,8 +1061,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.2168586
-  m_Center: {x: 0.0009796619, y: 0.9999325, z: 0.4992967}
+  m_Radius: 1.0182436
+  m_Center: {x: 0.0009796619, y: 0.9999325, z: 0.3006816}
 --- !u!95 &1417864511144354255
 Animator:
   serializedVersion: 5
@@ -1094,18 +1094,18 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 8
+  m_Speed: 0.8
   m_Acceleration: 12
   avoidancePriority: 50
-  m_AngularSpeed: 300
-  m_StoppingDistance: 1.6
+  m_AngularSpeed: 600
+  m_StoppingDistance: 1.8
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
   m_Height: 2
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  m_ObstacleAvoidanceType: 3
 --- !u!114 &8132997985162377742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1119,6 +1119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nma: {fileID: 4272737971613023289}
+  tempAtaque: 6
   "gru\xF1idos":
   - {fileID: 8300000, guid: 98949440a426e804890b29dfd1569ed7, type: 3}
   - {fileID: 8300000, guid: 90cd7cca6c7fb474eaa12f5a9fe6b2e9, type: 3}

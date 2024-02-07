@@ -16,6 +16,8 @@ public class ControladorPartida : MonoBehaviour
     public GameObject jugador;
     public GameObject camara;
     public GameObject GO_Arma;
+    public GameObject GO_StatsFinal;
+    public GameObject GO_ResultadosFinal;
     private GameObject[] GO_cajasM;
 
     public DoubleTap dtScript;
@@ -36,12 +38,16 @@ public class ControladorPartida : MonoBehaviour
     public int zombiesRonda = 5;
     public int zombiesSpawneados = 0;
     public int zombiesActuales = 0;
-    public bool boolgameOver;
-    public bool jugadorDisponible = true;
-    public bool pausa = false;
+    internal bool boolgameOver;
+    internal bool jugadorDisponible = true;
+    internal bool pausa = false;
     public int int_puntos = 0;
+    public int int_puntosTotales = 0;
+    public int int_killsTotales = 0;
 
-    private int vidaZombie = 20;
+    public int vidaZombie = 20;
+    public float dañoZombie = 12;
+    public float speedZombie = 0.8f;
     private bool vidaSumadaEstaRonda = false;
     private bool corPasarRondaIniciada = false;
     private PlayerInput playerInput;
@@ -57,6 +63,7 @@ public class ControladorPartida : MonoBehaviour
         AS_GameOver = GameObject.Find("AS_GameOver").GetComponent <AudioSource>();
         AS_InicioRonda = GameObject.Find("AS_Inicio").GetComponent<AudioSource>();
         int_puntos = 500;
+        int_puntosTotales = 500;
         GO_cajasM = GameObject.FindGameObjectsWithTag("Caja misteriosa");
 
         //Decidir caja
@@ -115,8 +122,7 @@ public class ControladorPartida : MonoBehaviour
         {
             pausa = false;
             jugadorDisponible = true;
-            Cursor.visible = false;
-            Cursor.lockState = CursorLockMode.Locked;
+            controlador_UI.activarCursor(false);
             controlador_UI.menuActivo(false);
             controlador_UI.activarUIPartida(true);
         }
@@ -124,8 +130,6 @@ public class ControladorPartida : MonoBehaviour
         {
             pausa = true;
             jugadorDisponible = false;
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.None;
             controlador_UI.menuActivo(true);
             controlador_UI.activarUIPartida(false);
 
@@ -150,10 +154,9 @@ public class ControladorPartida : MonoBehaviour
         }
         boolgameOver = true;
         GO_Arma.SetActive(false);
-        controlador_UI.gameOverActivo(true);
-        controlador_UI.activarUIPartida(false);
-        controlador_UI.activarCursor(true);
-        controlador_UI.volverAlMenuActivo(true);
+        GO_StatsFinal.SetActive(true);
+        GO_ResultadosFinal.SetActive(true);
+        StartCoroutine(controlador_UI.animacionGameOver());
     }
 
     IEnumerator corPasarRonda()
@@ -182,6 +185,7 @@ public class ControladorPartida : MonoBehaviour
     internal void sumarPuntos(int puntos)
     {
         this.int_puntos += puntos * mult_Puntuacion;
+        int_puntosTotales += puntos * mult_Puntuacion;
     }
 
     //Partida
@@ -210,29 +214,6 @@ public class ControladorPartida : MonoBehaviour
         controlador_UI.interaccionActivo(false);
     }
     
-
-    //Zombies
-    internal int getVidaZombies()
-    {
-        if (!vidaSumadaEstaRonda)
-        {
-            if (ronda%2 == 0)
-            {
-                //Es par
-                vidaZombie += 6;
-            }
-            else
-            {
-                //No es par
-                vidaZombie += 0;
-            }
-            vidaSumadaEstaRonda = true;
-            
-        }
-        return vidaZombie;
-    }
-
-
 
     //Partida
     internal void nuclear()
@@ -335,5 +316,35 @@ public class ControladorPartida : MonoBehaviour
         }
 
         return -1;
+    }
+
+    //Zombies
+    internal float[] getStatsZombies()
+    {
+        if (!vidaSumadaEstaRonda)
+        {
+            if (ronda%2 == 0)
+            {
+                //Es par
+                vidaZombie += 5;
+                dañoZombie += 3f;
+                speedZombie += 0.7f;
+            }
+            else
+            {
+                //No es par
+                vidaZombie += 0;
+                dañoZombie += 0;
+                speedZombie += 0;
+            }
+            vidaSumadaEstaRonda = true;
+            
+        }
+        float[] stats = new float[3];
+        stats[0] = vidaZombie;
+        stats[1] = dañoZombie;
+        stats[2] = speedZombie;
+
+        return stats;
     }
 }

@@ -13,8 +13,8 @@ public class CameraRotation : MonoBehaviour
     // Start is called before the first frame update
     private float sensH = 2.5f;
     private float sensV = 2.5f;
-    public float multSensH = 5;
-    public float multSensV = 5;
+    public float multSensH = 7;
+    public float multSensV = 7;
     private float HRotation = 0.0f;
     private float VRotation = 0.0f;
     public Object jugador;
@@ -36,33 +36,36 @@ public class CameraRotation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!controlador_Partida.pausa)
+        if (!controlador_Partida.boolgameOver)
         {
-            if (playerInput.currentControlScheme.Equals("Mando"))
+            if (!controlador_Partida.pausa)
             {
-                sensBase = 20f;
-            }
-            else
-            {
-                sensBase = 0.5f;
-            }
+                if (playerInput.currentControlScheme.Equals("Mando"))
+                {
+                    sensBase = 20f;
+                }
+                else
+                {
+                    sensBase = 0.5f;
+                }
 
-            sensH = sensBase * multSensH;
-            sensV = sensBase * multSensV;
+                sensH = sensBase * multSensH;
+                sensV = sensBase * multSensV;
 
-            HRotation += sensH * playerInput.actions["Camara"].ReadValue<Vector2>().x * Time.deltaTime;
-            VRotation -= sensV * playerInput.actions["Camara"].ReadValue<Vector2>().y * Time.deltaTime;
+                HRotation += sensH * playerInput.actions["Camara"].ReadValue<Vector2>().x * Time.deltaTime;
+                VRotation -= sensV * playerInput.actions["Camara"].ReadValue<Vector2>().y * Time.deltaTime;
 
-            if (VRotation > 50)
-            {
-                VRotation = 50;
+                if (VRotation > 50)
+                {
+                    VRotation = 50;
+                }
+                else if (VRotation < -50)
+                {
+                    VRotation = -50;
+                }
+
+                transform.eulerAngles = new Vector3(VRotation, HRotation, 0.0f);
             }
-            else if (VRotation < -50)
-            {
-                VRotation = -50;
-            }
-
-            transform.eulerAngles = new Vector3(VRotation, HRotation, 0.0f);
         }
     }
 

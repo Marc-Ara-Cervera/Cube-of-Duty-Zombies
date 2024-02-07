@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class SpawnZombies : MonoBehaviour
 {
@@ -45,18 +46,18 @@ public class SpawnZombies : MonoBehaviour
         if (!barrera.IsUnityNull())
         {
             ZombieScript scriptZombie = nuevoZombie.GetComponent<ZombieScript>();
-            float distancia = Vector3.Distance(this.transform.position, barrera.transform.position);
-            float tiempo = distancia / scriptZombie.getVelocidad();
-            StartCoroutine(aparecerZombie(tiempo, scriptZombie, barrera));
+            NavMeshAgent nmaZombie = nuevoZombie.GetComponent<NavMeshAgent>();
+            nmaZombie.SetDestination(barrera.transform.position);
+            StartCoroutine(aparecerZombie(scriptZombie, barrera));
         }
         controlador_Partida.zombiesActuales++;
         controlador_Partida.zombiesSpawneados++;
 
     }
 
-    IEnumerator aparecerZombie(float tiempo, ZombieScript scriptZombie, GameObject barrera)
+    IEnumerator aparecerZombie(ZombieScript scriptZombie, GameObject barrera)
     {
-        yield return new WaitForSeconds(tiempo);
+        yield return new WaitForSeconds(2);
         scriptZombie.configurarBarrera(barrera);
     }
 }

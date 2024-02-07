@@ -4,16 +4,19 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
 public class ControladorUI : MonoBehaviour
 {
-    public GameObject GO_botonVolverAlMenu;
     public GameObject GO_ImgDP;
     public GameObject GO_ImgIK;
     public GameObject GO_menuPausa;
+    public GameObject GO_rojoSangre;
+    public GameObject GO_imagenFinalGameOver;
 
     public TMP_Text txt_balas;
     public TMP_Text txt_GameOver;
@@ -22,10 +25,15 @@ public class ControladorUI : MonoBehaviour
     public TMP_Text txt_mira;
     public TMP_Text txt_puntos;
     public TMP_Text txt_interacción;
+    public TMP_Text txt_puntosFinal;
+    public TMP_Text txt_killsFinal;
+    public TMP_Text txt_rondasFinal;
 
     public Animator animator_daño;
     public Animator animator_ronda;
     public Animator animator_golpe;
+    public Animator animator_camaras;
+    public Animator animator_negro;
 
     public VideoPlayer efectoTP;
 
@@ -38,6 +46,10 @@ public class ControladorUI : MonoBehaviour
 
     private PlayerInput playerInput;
 
+    public GameObject[] elementosMenu;
+    private int seleccionMenu = 0;
+    private float tempMenu = 0.2f;
+
 
     void Start()
     {
@@ -47,11 +59,11 @@ public class ControladorUI : MonoBehaviour
         txt_GameOverRondas.enabled = false;
         txt_interacción.enabled = false;
         GO_menuPausa.SetActive(false);
-        GO_botonVolverAlMenu = GameObject.Find("Button");
-        GO_botonVolverAlMenu.SetActive(false);
         GO_ImgDP.SetActive(false);
         GO_ImgIK.SetActive(false);
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
+
+        elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().Hover();
 
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = 60;
@@ -72,55 +84,67 @@ public class ControladorUI : MonoBehaviour
     {
         txt_puntos.text = controlador_Partida.getPuntos() + "";
 
-        //if (GO_menuPausa.active)
-        //{
-        //    //try
-        //    //{
-        //    //    Vector2 cursorPosition = Input.mousePosition;
-        //    //    if (playerInput.actions["Camara"].activeControl.ToString().Contains("Mouse"))
-        //    //    {
-        //    //        cursorPosition += playerInput.actions["Navegación"].ReadValue<Vector2>() * 1;
-        //    //    }
-        //    //    else
-        //    //    {
-        //    //        cursorPosition += playerInput.actions["Navegación"].ReadValue<Vector2>() * 12;
-        //    //    }
-        //    //    //Mouse.current.WarpCursorPosition(cursorPosition);
-        //    //}
-        //    //catch
-        //    //{}
+        if (controlador_Partida.pausa) 
+        {
+            if (playerInput.currentControlScheme.Equals("Teclado y ratón"))
+            {
+                activarCursor(true);
+            }
 
-        //    //if (playerInput.actions["NavegaciónClick"].WasPressedThisFrame())
-        //    //{
+            if(tempMenu <= 0)
+            {
+                if (playerInput.actions["NavegaciónPausa"].ReadValue<float>() > 0)
+                {
+                    elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().OutHover();
+                    seleccionMenu += 1;
+                    if(seleccionMenu > 3)
+                    {
+                        seleccionMenu = 0;
+                    }
+                    elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().Hover();
+                    tempMenu = 0.2f;
+                } 
+                else if (playerInput.actions["NavegaciónPausa"].ReadValue<float>() < 0)
+                {
+                    elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().OutHover();
+                    seleccionMenu -= 1;
+                    if (seleccionMenu < 0)
+                    {
+                        seleccionMenu = 3;
+                    }
+                    elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().Hover();
+                    tempMenu = 0.2f;
+                }
 
-        //    //    SimulateMouseClick();
-        //    //}
+                if (playerInput.actions["NavegaciónPausaID"].ReadValue<float>() > 0)
+                {
+                    if (elementosMenu[seleccionMenu].gameObject.name.Equals("Slider"))
+                    {
+                        elementosMenu[seleccionMenu].GetComponent<clickMenu>().cambiarValor(1);
+                        tempMenu = 0.2f;
+                    }
+                }
+                else if (playerInput.actions["NavegaciónPausaID"].ReadValue<float>() < 0)
+                {
+                    if (elementosMenu[seleccionMenu].gameObject.name.Equals("Slider"))
+                    {
+                        elementosMenu[seleccionMenu].GetComponent<clickMenu>().cambiarValor(-1);
+                        tempMenu = 0.2f;
+                    }
+                }
 
-        //}
+            }
+            else
+            {
+                tempMenu -= Time.deltaTime;
+            }
 
-    }
+            if (playerInput.actions["NavegaciónConfirmar"].WasPressedThisFrame())
+            {
+                elementosMenu[seleccionMenu].SendMessage("accionClick");
+            }
+        }
 
-    void SimulateMouseClick()
-    {
-        //// Get the current mouse position
-        //Vector3 mousePosition = Input.mousePosition;
-
-        //// Create a ray from the camera to the mouse position
-        //Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-
-        //// Perform a raycast to check for objects at the mouse position
-        //RaycastHit hit;
-        //if (Physics.Raycast(ray, out hit, 999999, LayerMask.NameToLayer("UI")))
-        //{
-        //    Debug.Log(LayerMask.NameToLayer("UI"));
-        //    // Check if the ray hits a collider
-        //    if (hit.collider != null)
-        //    {
-        //        // Perform actions on the object that was clicked
-        //        hit.collider.gameObject.SendMessage("OnClick", SendMessageOptions.DontRequireReceiver);
-        //        Debug.Log(hit.collider.gameObject.name);
-        //    }
-        //}
     }
 
     internal void menuActivo(bool activo)
@@ -133,6 +157,13 @@ public class ControladorUI : MonoBehaviour
         txt_GameOver.enabled = activo;
         txt_GameOverRondas.enabled = activo;
         txt_GameOverRondas.text = "has sobrevivido " + controlador_Partida.ronda + " rondas";
+        txt_killsFinal.enabled = activo;
+        txt_puntosFinal.enabled = activo;
+        txt_rondasFinal.enabled = activo;
+        txt_killsFinal.text = controlador_Partida.int_killsTotales + "";
+        txt_puntosFinal.text = controlador_Partida.int_puntosTotales + "";
+        txt_rondasFinal.text = controlador_Partida.ronda + "";
+        GO_imagenFinalGameOver.SetActive(activo);
     }
 
     internal void balasActivo(bool activo)
@@ -143,11 +174,6 @@ public class ControladorUI : MonoBehaviour
     internal void miraActivo(bool activo)
     {
         txt_mira.enabled = activo;
-    }
-
-    internal void volverAlMenuActivo(bool activo)
-    {
-        GO_botonVolverAlMenu.SetActive(activo);
     }
 
     internal void activarCursor(bool activo)
@@ -323,5 +349,18 @@ public class ControladorUI : MonoBehaviour
     internal void activarEfectoTP(bool v)
     {
         efectoTP.enabled = v;
+    }
+
+    internal IEnumerator animacionGameOver()
+    {
+        gameOverActivo(true);
+        activarUIPartida(false);
+        activarCursor(false);
+        GO_rojoSangre.SetActive(false);
+        animator_camaras.Play("Cámaras_final");
+        yield return new WaitForSeconds(14);
+        animator_negro.Play("FadeInFinal");
+        yield return new WaitForSeconds(7);
+        SceneManager.LoadScene("MenuPrincipal");
     }
 }

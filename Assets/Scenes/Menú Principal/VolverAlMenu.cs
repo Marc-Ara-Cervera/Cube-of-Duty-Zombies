@@ -19,6 +19,6 @@ public class VolverAlMenu : MonoBehaviour
 
     public void Volver()
     {
-        SceneManager.LoadScene("MenuPrincipal");
+        
     }
 }
