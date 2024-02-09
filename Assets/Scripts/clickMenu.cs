@@ -21,6 +21,14 @@ public class clickMenu : MonoBehaviour
         } else if (this.gameObject.name.Equals("TerminarPartida"))
         {
             controladorPartida.gameOver();
+
+        } else if (this.gameObject.name.Equals("Comenzar"))
+        {
+            this.GetComponent<Comenzarpartida>().Comenzar();
+        
+        } else if (this.gameObject.name.Equals("Cerrar"))
+        {
+            this.GetComponent<Salir>().cerrar();
         }
     }
 

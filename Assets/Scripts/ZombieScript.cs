@@ -14,7 +14,7 @@ public class ZombieScript : MonoBehaviour
     private ControladorPartida controlador_Partida;
     private ControladorJugador controlador_Jugador;
     private float vida;
-    public float tempAtaque = 6;
+    public float tempAtaque = 5;
     public AudioClip[] gruñidos;
     private AudioSource AudioSource;
     private Animator animator;
@@ -46,11 +46,13 @@ public class ZombieScript : MonoBehaviour
         {
             animator.SetBool("Caminar", false);
             animator.SetBool("Correr", true);
+            animator.Play("Correr");
         }
         else
         {
             animator.SetBool("Caminar", true);
             animator.SetBool("Correr", false);
+            animator.Play("Caminar");
         }
 
         GSpeed = nma.speed;
@@ -110,17 +112,6 @@ public class ZombieScript : MonoBehaviour
                 nma.destination = transformBarrera.position;
                 if (script_barrera.destruida)
                 {
-                    if(nma.speed > 2)
-                    {
-                        animator.SetBool("Caminar", false);
-                        animator.SetBool("Correr", true);
-
-                    }
-                    else
-                    {
-                        animator.SetBool("Caminar", true);
-                        animator.SetBool("Correr", false);
-                    }
                     perseguirJugador = true;
                 }
             }
@@ -169,7 +160,7 @@ public class ZombieScript : MonoBehaviour
             else
             {
                 StartCoroutine(atacar(true));
-                tempAtaque = 6;
+                tempAtaque = 4;
             }
         }else if (other.CompareTag("Barrera") && !(script_barrera.IsUnityNull()))
         {
@@ -183,7 +174,7 @@ public class ZombieScript : MonoBehaviour
                 if (!script_barrera.destruida)
                 {
                     StartCoroutine(atacar(false));
-                    tempAtaque = 6;
+                    tempAtaque = 4;
                 }
             }
         }
@@ -197,11 +188,13 @@ public class ZombieScript : MonoBehaviour
             {
                 animator.SetBool("Caminar", false);
                 animator.SetBool("Correr", true);
+                animator.Play("Correr");
             }
             else
             {
                 animator.SetBool("Caminar", true);
                 animator.SetBool("Correr", false);
+                animator.Play("Caminar");
             }
         }
     }
@@ -211,7 +204,9 @@ public class ZombieScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             animator.Play("Base");
-            tempAtaque = 3;
+            animator.SetBool("Caminar", false);
+            animator.SetBool("Correr", false);
+            tempAtaque = 1;
         }
     }
 

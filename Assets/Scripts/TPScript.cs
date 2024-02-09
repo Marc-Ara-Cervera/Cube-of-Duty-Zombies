@@ -96,7 +96,7 @@ public class TPScript : MonoBehaviour
             audioSource.Stop();
             controladorUI.activarEfectoTP(false);
             controladorPartida.pausa = false;
-            teletransportadores[UnityEngine.Random.Range(0, teletransportadores.Length - 1)].GetComponentInChildren<TPScript>().recibir();
+            teletransportadores[UnityEngine.Random.Range(0, teletransportadores.Length)].GetComponentInChildren<TPScript>().recibir();
         }
         else
         {
