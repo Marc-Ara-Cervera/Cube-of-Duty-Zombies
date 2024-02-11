@@ -70,7 +70,7 @@ public class ControladorUI : MonoBehaviour
         Screen.SetResolution(1920, 1080, Screen.fullScreen);
         Graphics.activeTier = UnityEngine.Rendering.GraphicsTier.Tier2;
 
-        if (!Input.touchSupported)
+        if (!playerInput.currentControlScheme.Equals("Táctil"))
         {
             foreach (GameObject control in controlesMovil)
             {

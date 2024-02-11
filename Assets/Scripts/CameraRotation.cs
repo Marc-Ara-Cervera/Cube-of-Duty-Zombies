@@ -44,6 +44,10 @@ public class CameraRotation : MonoBehaviour
                 {
                     sensBase = 20f;
                 }
+                else if (playerInput.currentControlScheme.Equals("Táctil"))
+                {
+                    sensBase = 2f;
+                }
                 else
                 {
                     sensBase = 0.5f;

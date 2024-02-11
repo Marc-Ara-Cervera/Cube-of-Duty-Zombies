@@ -223,6 +223,17 @@
                 },
                 {
                     "name": "",
+                    "id": "44efd050-9868-4d66-9205-db26e7bd4521",
+                    "path": "<Touchscreen>/touch0/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Camara",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "4a6e30c6-bcc2-47ae-9d3c-2f954999c021",
                     "path": "<Keyboard>/leftShift",
                     "interactions": "",

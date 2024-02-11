@@ -14,3 +14,4 @@ EditorBuildSettings:
   m_configObjects:
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: ae759e5f0bc61a643b32e677c6b86ddd, type: 2}
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 8aad19ebfb1650649bc7a481528cba6c, type: 2}
+    com.unity.input.settings: {fileID: 11400000, guid: 0e896e087e222794d86a5dcad6f4d97d, type: 2}

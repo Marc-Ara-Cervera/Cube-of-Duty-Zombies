@@ -60,7 +60,14 @@ public class Movimiento : MonoBehaviour
             //Rotación y Movimiento
             transform.rotation = new Quaternion(0, t_camara.rotation.y, 0, t_camara.rotation.w);
             Vector3 vector_movimiento;
-            vector_movimiento = new Vector3(playerInput.actions["Movimiento"].ReadValue<Vector2>().x, 0, playerInput.actions["Movimiento"].ReadValue<Vector2>().y);
+            if (playerInput.currentControlScheme.Equals("Táctil"))
+            {
+                vector_movimiento = new Vector3((playerInput.actions["Movimiento"].ReadValue<Vector2>().x * 0.2f), 0, (playerInput.actions["Movimiento"].ReadValue<Vector2>().y * 0.2f));
+            }
+            else
+            {
+                vector_movimiento = new Vector3(playerInput.actions["Movimiento"].ReadValue<Vector2>().x, 0, playerInput.actions["Movimiento"].ReadValue<Vector2>().y);
+            }
             cc.Move((transform.TransformVector(vector_movimiento) * controlador_Jugador.float_velocidadFinal * Time.deltaTime) + v_vertical);
         }
     }

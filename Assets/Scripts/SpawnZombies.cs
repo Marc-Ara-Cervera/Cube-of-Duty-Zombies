@@ -57,7 +57,7 @@ public class SpawnZombies : MonoBehaviour
 
     IEnumerator aparecerZombie(ZombieScript scriptZombie, GameObject barrera)
     {
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(1);
         scriptZombie.configurarBarrera(barrera);
     }
 }
