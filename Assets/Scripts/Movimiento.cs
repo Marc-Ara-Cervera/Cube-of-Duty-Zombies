@@ -68,6 +68,7 @@ public class Movimiento : MonoBehaviour
             {
                 vector_movimiento = new Vector3(playerInput.actions["Movimiento"].ReadValue<Vector2>().x, 0, playerInput.actions["Movimiento"].ReadValue<Vector2>().y);
             }
+
             cc.Move((transform.TransformVector(vector_movimiento) * controlador_Jugador.float_velocidadFinal * Time.deltaTime) + v_vertical);
         }
     }

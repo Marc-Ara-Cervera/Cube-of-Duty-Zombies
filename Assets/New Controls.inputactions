@@ -201,6 +201,17 @@
                 },
                 {
                     "name": "",
+                    "id": "0438c778-2d62-4818-a35b-533769bd0105",
+                    "path": "<Touchscreen>/touch1/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Movimiento",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "78c39779-d758-4cfa-91da-10de57b399ef",
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
