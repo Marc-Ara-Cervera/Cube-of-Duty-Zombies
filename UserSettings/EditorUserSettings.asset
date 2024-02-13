@@ -6,16 +6,16 @@ EditorUserSettings:
   serializedVersion: 4
   m_ConfigSettings:
     RecentlyUsedSceneGuid-0:
-      value: 01050405070d0f0859580e71437b07444e4f4c2f28792331752a1e30b1b2676a
-      flags: 0
-    RecentlyUsedSceneGuid-1:
       value: 55570104520c5a58090f592449260a444016407a752a77612c7f4531e1b9666e
       flags: 0
+    RecentlyUsedSceneGuid-1:
+      value: 01050405070d0f0859580e71437b07444e4f4c2f28792331752a1e30b1b2676a
+      flags: 0
     RecentlyUsedSceneGuid-2:
-      value: 5a5757560101590a5d0c0e24427b5d44434e4c7a7b7a23677f2b4565b7b5353a
+      value: 5105035500505b5e5d5c552049270b44444f1e7e287a2736787f1936bbb7626c
       flags: 0
     RecentlyUsedSceneGuid-3:
-      value: 5105035500505b5e5d5c552049270b44444f1e7e287a2736787f1936bbb7626c
+      value: 5a5757560101590a5d0c0e24427b5d44434e4c7a7b7a23677f2b4565b7b5353a
       flags: 0
     UnityRemoteCompression:
       value: 337f73

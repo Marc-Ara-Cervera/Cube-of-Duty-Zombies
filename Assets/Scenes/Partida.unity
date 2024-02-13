@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 0.65
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.1283681, g: 0.10026271, b: 0.033476543, a: 0.65}
+  m_IndirectSpecularColor: {r: 0.12838991, g: 0.10058127, b: 0.033609584, a: 0.65}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -152230,7 +152230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_Lightmapping
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_BounceIntensity
@@ -154356,10 +154356,6 @@ PrefabInstance:
     - target: {fileID: 5717265393356488163, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: m_Name
       value: SpawnZombie
-      objectReference: {fileID: 0}
-    - target: {fileID: 5717265393356488163, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -174356,7 +174352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_Lightmapping
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_InnerSpotAngle
@@ -297643,7 +297639,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_Lightmapping
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_BoundingSphereOverride.x
@@ -315070,7 +315066,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_Lightmapping
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_BounceIntensity
@@ -468034,7 +468030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_Lightmapping
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_BoundingSphereOverride.w
@@ -589982,7 +589978,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_Lightmapping
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5706474161731886075, guid: 00cbc08479aa71544834432fd9d18edd, type: 3}
       propertyPath: m_BoundingSphereOverride.w

@@ -48,7 +48,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.85
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -57,7 +57,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 0.7
   MinDistance: 1
-  MaxDistance: 18
+  MaxDistance: 30
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -621,10 +621,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 0e4c48cd5c00c734e9102c08eb30c213, type: 3}
   - {fileID: 8300000, guid: c5321135ace22844a9c82e103408dd64, type: 3}
   potenciadores:
-  - {fileID: 735330592729954312, guid: 26c414b6a96e4714b8b0bca1a41a84d4, type: 3}
-  - {fileID: 2434506106301497488, guid: ca8f900e4b72d9e4586670f7e8d41222, type: 3}
-  - {fileID: 5065736437194947449, guid: 2eafc852658f09443a3362b0af0508bd, type: 3}
-  - {fileID: 8073764478611773282, guid: 42a1429c5b139a14f99994916919f7e2, type: 3}
+  - {fileID: 735330592729954312, guid: 9a6dbbbaa32387b4d899fecd608084a3, type: 3}
+  - {fileID: 2434506106301497488, guid: ca81aa087ea5f094d9dc03444c6536d2, type: 3}
+  - {fileID: 5065736437194947449, guid: 74085dcfa780f964bbf5d508ec9f9abd, type: 3}
+  - {fileID: 8073764478611773282, guid: e5e5506b81447aa41ae0af4143030da7, type: 3}
   posicionPotenciador: {fileID: 7659775823882005405}
 --- !u!114 &8949448345966554063
 MonoBehaviour:
@@ -639,8 +639,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   imagenes:
+  - {fileID: 21300000, guid: b3c175ab76d59e64f895dc0554b1566a, type: 3}
+  - {fileID: 21300000, guid: 43c8efe1031c27f41b1ccbc673a1a280, type: 3}
+  - {fileID: 21300000, guid: 8d1ebdcccfa597543b7d315321994770, type: 3}
+  - {fileID: 21300000, guid: db22293f5974afa46b28c2a99bac130a, type: 3}
+  - {fileID: 21300000, guid: f427bb05313f86449be18126930b0108, type: 3}
+  - {fileID: 21300000, guid: 1ca10a05bf05802468d9db1cf9adac5d, type: 3}
+  - {fileID: 21300000, guid: 3738ef0da29549044b27015befb681fa, type: 3}
   - {fileID: 21300000, guid: 4f4d0441b1e684c42975b60a9a3268ca, type: 3}
   - {fileID: 21300000, guid: 1cc03e6a0b57f5548a1c8d1b43db431a, type: 3}
   - {fileID: 21300000, guid: 11fa1c38dcff7884988314e832436f8c, type: 3}
   - {fileID: 21300000, guid: b015b25bd17b0674ba5b2fc9aa90c61e, type: 3}
   - {fileID: 21300000, guid: 725603ed1fe359a4d8d072b623fb3adb, type: 3}
+  - {fileID: 21300000, guid: 22e5da78c1edb5f42a0013691def0092, type: 3}
+  - {fileID: 21300000, guid: db6a44fabdb455d479ad461877c66203, type: 3}
+  - {fileID: 21300000, guid: 2a5dc0abd9ea8604fa2f659589007ff6, type: 3}
+  - {fileID: 21300000, guid: b4ba654d3a13bd94f8a344b471f88836, type: 3}
+  - {fileID: 21300000, guid: 926ef0c3030824c44b6b09e9cf28dc8a, type: 3}
+  - {fileID: 21300000, guid: ede613d2c1b3c874990def95d354f2c6, type: 3}
+  - {fileID: 21300000, guid: 222c421b19e30af429b2f48cf6892dc9, type: 3}
+  - {fileID: 21300000, guid: c434f8a9d9cf7cb429fc79c8ef62f80a, type: 3}

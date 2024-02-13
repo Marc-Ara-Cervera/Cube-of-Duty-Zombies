@@ -17,7 +17,29 @@ public class Comenzarpartida : MonoBehaviour
         animatorAsteroides.SetTrigger("FadeInAsteroides");
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+        StartCoroutine(CorComenzar(true));
     }
 
-    
+    public void ComenzarCachondeo()
+    {
+        animator.SetTrigger("FadeIn");
+        animatorMusica.SetTrigger("FadeInMusica");
+        animatorAsteroides.SetTrigger("FadeInAsteroides");
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        StartCoroutine(CorComenzar(false));
+    }
+
+    IEnumerator CorComenzar(bool normal)
+    {
+        yield return new WaitForSeconds(4);
+        if (normal)
+        {
+            SceneManager.LoadScene("Partida");
+        }
+        else
+        {
+            SceneManager.LoadScene("Cachondeo");
+        }
+    }
 }

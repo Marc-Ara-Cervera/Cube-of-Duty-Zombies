@@ -26,7 +26,13 @@ public class clickMenu : MonoBehaviour
         {
             this.GetComponent<Comenzarpartida>().Comenzar();
         
-        } else if (this.gameObject.name.Equals("Cerrar"))
+        }
+        else if (this.gameObject.name.Equals("Cachondeo"))
+        {
+            this.GetComponent<Comenzarpartida>().ComenzarCachondeo();
+
+        }
+        else if (this.gameObject.name.Equals("Cerrar"))
         {
             this.GetComponent<Salir>().cerrar();
         }

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 0.65
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.1283681, g: 0.10026271, b: 0.033476543, a: 0.65}
+  m_IndirectSpecularColor: {r: 0.12838991, g: 0.10058127, b: 0.033609584, a: 0.65}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -123176,6 +123176,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 489513615}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 1543541176}
@@ -155515,6 +155519,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 681758272}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 391978404}
@@ -165604,7 +165612,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dd6d5c2f69894f46bb83db40c864f9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocidad: 7
+  velocidad: 10
   cc: {fileID: 350877987}
   camara: {fileID: 963194225}
   correr: {fileID: 0}
@@ -210357,6 +210365,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5727653312174497439}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 1270427817}
@@ -212689,6 +212701,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 1184560992}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -239634,6 +239650,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1074264929}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 907094424}
@@ -244119,6 +244139,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 265082504}
+    - target: {fileID: 4471139928268989676, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 4741493397854487445, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -271697,6 +271721,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 526202231}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -300712,8 +300740,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eb721b944084fb4fb38b05ec3b3c51b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  multSensH: 7
-  multSensV: 7
+  multSensH: 10
+  multSensV: 10
   jugador: {fileID: 350877981}
   barraSensivilidad: {fileID: 387056312}
   textoSensibilidad: {fileID: 2075520511}
@@ -323140,6 +323168,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1575225719}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 1834893551}
@@ -327787,6 +327819,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 48535108}
+    - target: {fileID: 4471139928268989676, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 4741493397854487445, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -340067,6 +340103,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 526202231}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 966358279}
@@ -346000,6 +346040,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 1482771130}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -361583,6 +361627,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1184560992}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 519834548}
@@ -369602,6 +369650,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 982712956}
+    - target: {fileID: 4471139928268989676, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 4741493397854487445, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -380882,6 +380934,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1386403331}
+    - target: {fileID: 4471139928268989676, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 4741493397854487445, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -401071,6 +401127,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 526202231}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -432399,6 +432459,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 526202231}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 1088666404}
@@ -446656,6 +446720,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1074264929}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 1031014236}
@@ -452188,6 +452256,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 401507954}
+    - target: {fileID: 4471139928268989676, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 4741493397854487445, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -458264,6 +458336,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1695190145}
+    - target: {fileID: 4471139928268989676, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 4741493397854487445, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -465026,6 +465102,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 489513615}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -473569,6 +473649,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5727653312174497439}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 1816381132}
@@ -474230,6 +474314,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 5727653312174497439}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -476797,6 +476885,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 681758272}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -494361,6 +494453,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1482771130}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 672241012}
@@ -495821,6 +495917,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 5727653312174497439}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -509921,6 +510021,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -21.058
       objectReference: {fileID: 0}
+    - target: {fileID: 4160488150204853623, guid: a9af4b5e27464fc4582b57ea911adc1b, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 5916393957374353749, guid: a9af4b5e27464fc4582b57ea911adc1b, type: 3}
       propertyPath: m_Name
       value: Estandarte
@@ -517167,6 +517271,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 5727653312174497439}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -545224,6 +545332,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2144174272}
+    - target: {fileID: 4471139928268989676, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 4741493397854487445, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -570409,6 +570521,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5727653312174497439}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 1270427817}
@@ -578346,6 +578462,10 @@ PrefabInstance:
       propertyPath: zona
       value: 
       objectReference: {fileID: 1184560992}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
@@ -586853,6 +586973,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5727653312174497439}
     - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
+      propertyPath: zombie
+      value: 
+      objectReference: {fileID: 9096634753024026308, guid: 31ce2bd9c55032245bca964c7eb096c7, type: 3}
+    - target: {fileID: 4738500863595572166, guid: 579a1636e4cb3224e89f6f43eafc0e23, type: 3}
       propertyPath: barrera
       value: 
       objectReference: {fileID: 1816381132}
@@ -592054,6 +592178,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 202632683}
+    - target: {fileID: 4471139928268989676, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d9050e968eefc54791627d822bee325, type: 2}
     - target: {fileID: 4741493397854487445, guid: bd42ab91e52849d49b18786b527cd042, type: 3}
       propertyPath: m_Mesh
       value: 
