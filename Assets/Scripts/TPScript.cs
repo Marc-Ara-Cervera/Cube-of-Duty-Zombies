@@ -97,6 +97,7 @@ public class TPScript : MonoBehaviour
             controladorUI.activarEfectoTP(false);
             controladorPartida.pausa = false;
             teletransportadores[UnityEngine.Random.Range(0, teletransportadores.Length)].GetComponentInChildren<TPScript>().recibir();
+            controladorUI.activarCursor(false);
         }
         else
         {
