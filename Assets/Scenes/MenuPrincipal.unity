@@ -329,8 +329,6 @@ GameObject:
   - component: {fileID: 391029524}
   - component: {fileID: 391029523}
   - component: {fileID: 391029522}
-  - component: {fileID: 391029527}
-  - component: {fileID: 391029526}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -428,52 +426,6 @@ RectTransform:
   m_AnchoredPosition: {x: 1028, y: 540}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &391029526
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 391029521}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 65435dbd5f1fbdb438d6e14d837dae4f, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Jugador
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
---- !u!114 &391029527
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 391029521}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec4c750533be0ac43ac4a9b5cf831b64, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerInput: {fileID: 391029526}
-  elementosMenu:
-  - {fileID: 1642757255}
-  - {fileID: 874945037}
 --- !u!1 &430183529
 GameObject:
   m_ObjectHideFlags: 0
@@ -981,7 +933,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc73b28dd8ff33f438a35549cb2500b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controladorPartida: {fileID: 0}
 --- !u!114 &874945045
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1567,7 +1518,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc73b28dd8ff33f438a35549cb2500b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controladorPartida: {fileID: 0}
 --- !u!114 &1623920332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1754,7 +1704,6 @@ GameObject:
   - component: {fileID: 1642757257}
   - component: {fileID: 1642757259}
   - component: {fileID: 1642757262}
-  - component: {fileID: 1642757261}
   - component: {fileID: 1642757263}
   m_Layer: 5
   m_Name: Solitario
@@ -1940,19 +1889,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &1642757261
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1642757255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc73b28dd8ff33f438a35549cb2500b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  controladorPartida: {fileID: 0}
 --- !u!114 &1642757262
 MonoBehaviour:
   m_ObjectHideFlags: 0

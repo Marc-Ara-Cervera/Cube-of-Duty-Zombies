@@ -46,10 +46,6 @@ public class ControladorUI : MonoBehaviour
 
     private PlayerInput playerInput;
 
-    public GameObject[] elementosMenu;
-    private int seleccionMenu = 0;
-    private float tempMenu = 0.2f;
-
 
     void Start()
     {
@@ -63,10 +59,9 @@ public class ControladorUI : MonoBehaviour
         GO_ImgIK.SetActive(false);
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
 
-        elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().Hover();
-
         QualitySettings.vSyncCount = 1;
         Application.targetFrameRate = 60;
+        Screen.brightness = 2.0f;
         Screen.SetResolution(1920, 1080, Screen.fullScreen);
         Graphics.activeTier = UnityEngine.Rendering.GraphicsTier.Tier2;
 
@@ -83,68 +78,14 @@ public class ControladorUI : MonoBehaviour
     void Update()
     {
         txt_puntos.text = controlador_Partida.getPuntos() + "";
-
-        if (controlador_Partida.pausa) 
+        if (controlador_Partida.pausa)
         {
-            if (playerInput.currentControlScheme.Equals("Teclado y ratón"))
-            {
-                activarCursor(true);
-            }
-
-            if(tempMenu <= 0)
-            {
-                if (playerInput.actions["NavegaciónPausa"].ReadValue<float>() > 0)
-                {
-                    elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().OutHover();
-                    seleccionMenu += 1;
-                    if(seleccionMenu > 3)
-                    {
-                        seleccionMenu = 0;
-                    }
-                    elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().Hover();
-                    tempMenu = 0.2f;
-                } 
-                else if (playerInput.actions["NavegaciónPausa"].ReadValue<float>() < 0)
-                {
-                    elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().OutHover();
-                    seleccionMenu -= 1;
-                    if (seleccionMenu < 0)
-                    {
-                        seleccionMenu = 3;
-                    }
-                    elementosMenu[seleccionMenu].GetComponent<EfectoHoverTexto>().Hover();
-                    tempMenu = 0.2f;
-                }
-
-                if (playerInput.actions["NavegaciónPausaID"].ReadValue<float>() > 0)
-                {
-                    if (elementosMenu[seleccionMenu].gameObject.name.Equals("Slider"))
-                    {
-                        elementosMenu[seleccionMenu].GetComponent<clickMenu>().cambiarValor(1);
-                        tempMenu = 0.2f;
-                    }
-                }
-                else if (playerInput.actions["NavegaciónPausaID"].ReadValue<float>() < 0)
-                {
-                    if (elementosMenu[seleccionMenu].gameObject.name.Equals("Slider"))
-                    {
-                        elementosMenu[seleccionMenu].GetComponent<clickMenu>().cambiarValor(-1);
-                        tempMenu = 0.2f;
-                    }
-                }
-
-            }
-            else
-            {
-                tempMenu -= Time.deltaTime;
-            }
-
-            if (playerInput.actions["NavegaciónConfirmar"].WasPressedThisFrame())
-            {
-                elementosMenu[seleccionMenu].SendMessage("accionClick");
-            }
+            activarCursor(true);
         }
-
+        else
+        {
+            activarCursor(false);
+        }
     }
 
     internal void menuActivo(bool activo)
