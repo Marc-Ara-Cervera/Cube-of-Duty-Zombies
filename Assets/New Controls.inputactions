@@ -156,17 +156,6 @@
                 },
                 {
                     "name": "",
-                    "id": "0438c778-2d62-4818-a35b-533769bd0105",
-                    "path": "<Touchscreen>/touch1/delta",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Movimiento",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "78c39779-d758-4cfa-91da-10de57b399ef",
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
@@ -349,6 +338,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Recargar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e3150cb4-be1f-476d-b898-1d9f9ac12177",
+                    "path": "<Touchscreen>/touch1/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Movimiento",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

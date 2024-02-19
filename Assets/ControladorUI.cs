@@ -12,12 +12,14 @@ using UnityEngine.Video;
 
 public class ControladorUI : MonoBehaviour
 {
+    [Header ("GameObjects")]
     public GameObject GO_ImgDP;
     public GameObject GO_ImgIK;
     public GameObject GO_menuPausa;
     public GameObject GO_rojoSangre;
     public GameObject GO_imagenFinalGameOver;
 
+    [Header("Texto")]
     public TMP_Text txt_balas;
     public TMP_Text txt_GameOver;
     public TMP_Text txt_GameOverRondas;
@@ -28,13 +30,16 @@ public class ControladorUI : MonoBehaviour
     public TMP_Text txt_puntosFinal;
     public TMP_Text txt_killsFinal;
     public TMP_Text txt_rondasFinal;
+    public TMP_Text txt_textoBrillo;
 
+    [Header("Animators")]
     public Animator animator_daño;
     public Animator animator_ronda;
     public Animator animator_golpe;
     public Animator animator_camaras;
     public Animator animator_negro;
 
+    [Header("Extra")]
     public VideoPlayer efectoTP;
 
     public Image[] imagenesVentajas;

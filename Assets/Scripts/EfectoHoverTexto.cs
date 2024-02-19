@@ -12,7 +12,7 @@ public class EfectoHoverTexto : MonoBehaviour
 
     void Start()
     {
-        if (this.gameObject.name.Equals("Slider"))
+        if (this.gameObject.name.Contains("Slider"))
         {
             slider = GetComponentInChildren<Image>();
             esSlider = true;

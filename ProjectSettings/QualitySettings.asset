@@ -113,10 +113,10 @@ QualitySettings:
     shadowResolution: 0
     shadowProjection: 1
     shadowCascades: 4
-    shadowDistance: 60
+    shadowDistance: 80
     shadowNearPlaneOffset: 3
     shadowCascade2Split: 0.33333334
-    shadowCascade4Split: {x: 0.24964799, y: 0.46943408, z: 0.6694071}
+    shadowCascade4Split: {x: 0.19989663, y: 0.39978212, z: 0.64950657}
     shadowmaskMode: 0
     skinWeights: 2
     globalTextureMipmapLimit: 2
@@ -259,7 +259,7 @@ QualitySettings:
     name: Ultra
     pixelLightCount: 10
     shadows: 1
-    shadowResolution: 0
+    shadowResolution: 3
     shadowProjection: 1
     shadowCascades: 4
     shadowDistance: 50
