@@ -96,6 +96,13 @@ public class ControladorUI : MonoBehaviour
     internal void menuActivo(bool activo)
     {
         GO_menuPausa.SetActive(activo);
+        if (Input.touchSupported)
+        {
+            foreach (GameObject control in controlesMovil)
+            {
+                control.SetActive(!activo);
+            }
+        }
     }
 
     internal void gameOverActivo(bool activo)
@@ -106,10 +113,15 @@ public class ControladorUI : MonoBehaviour
         txt_killsFinal.enabled = activo;
         txt_puntosFinal.enabled = activo;
         txt_rondasFinal.enabled = activo;
+        txt_interacción.enabled = false;
         txt_killsFinal.text = controlador_Partida.int_killsTotales + "";
         txt_puntosFinal.text = controlador_Partida.int_puntosTotales + "";
         txt_rondasFinal.text = controlador_Partida.ronda + "";
         GO_imagenFinalGameOver.SetActive(activo);
+        foreach (GameObject control in controlesMovil)
+        {
+            control.SetActive(false);
+        }
     }
 
     internal void balasActivo(bool activo)
@@ -183,19 +195,10 @@ public class ControladorUI : MonoBehaviour
 
     internal void cambiarTxtInteraccion(string texto)
     {
-        if(texto.Contains(" E ")){
-            if (playerInput.currentControlScheme.Equals("Mando"))
-            {
-                string parte1 = texto.Substring(0, texto.IndexOf(" "));
-                string parte2 = texto.Substring(texto.IndexOf(" ") + 2);
-                texto = parte1 + " A" + parte2;
-            }
-            else if (playerInput.currentControlScheme.Equals("Táctil"))
-            {
-                string parte1 = texto.Substring(0, texto.IndexOf(" "));
-                string parte2 = texto.Substring(texto.IndexOf(" ") + 2);
-                texto = parte1 + " LA PANTALLA" + parte2;
-            }
+        if(texto.Contains(" E ") && playerInput.currentControlScheme.Equals("Mando")){
+            string parte1 = texto.Substring(0, texto.IndexOf(" "));
+            string parte2 = texto.Substring(texto.IndexOf(" ") + 2);
+            texto = parte1 + " A" + parte2;
         }
 
         txt_interacción.text = texto;
