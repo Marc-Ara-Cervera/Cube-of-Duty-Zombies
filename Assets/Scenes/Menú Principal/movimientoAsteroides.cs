@@ -16,6 +16,9 @@ public class movimientoAsteroides : MonoBehaviour
         punto2 = GO_punto2.transform.position;
         this.transform.position = punto1;
         MoverObjeto(punto1, punto2, 60);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     void MoverObjeto(Vector3 inicio, Vector3 fin, float tiempo)
