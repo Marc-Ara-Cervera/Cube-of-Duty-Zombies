@@ -32,7 +32,7 @@ public class armaParedScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             controladorUI.interaccionActivo(true);
-            controladorUI.cambiarTxtInteraccion("Pulsa E para comprar " + armaScript.getArma().getNombre() + " [" + armaScript.getArma().precio + "]");
+            controladorUI.cambiarTxtInteraccion("Pulsa E para comprar " + armaScript.getArma().getNombre() + " [" + armaScript.getArma().int_precio + "]");
         }
     }
 
@@ -50,7 +50,7 @@ public class armaParedScript : MonoBehaviour
         {
             if (playerInput.actions["Interactuar"].WasPressedThisFrame())
             {
-                if (controladorPartida.int_puntos >= armaScript.getArma().precio)
+                if (controladorPartida.int_puntos >= armaScript.getArma().int_precio)
                 {
                     if (!(inventario.ObtenerEquipada().GetComponent<ArmaScript>().getArma().getNombre().Equals(armaScript.getArma().getNombre())))
                     {
@@ -59,7 +59,7 @@ public class armaParedScript : MonoBehaviour
                             if (!(inventario.ObtenerNoEquipada().GetComponent<ArmaScript>().getArma().getNombre().Equals(armaScript.getArma().getNombre())))
                             {
                                 inventario.EquiparArma(armaGameObject);
-                                controladorPartida.restarPuntos(armaScript.getArma().precio);
+                                controladorPartida.restarPuntos(armaScript.getArma().int_precio);
                                 audioSource.clip = audiosCompra[0];
                                 controladorUI.interaccionActivo(false);
                             }
@@ -71,7 +71,7 @@ public class armaParedScript : MonoBehaviour
                         else
                         {
                             inventario.EquiparArma(armaGameObject);
-                            controladorPartida.restarPuntos(armaScript.getArma().precio);
+                            controladorPartida.restarPuntos(armaScript.getArma().int_precio);
                             audioSource.clip = audiosCompra[0];
                             controladorUI.interaccionActivo(false);
                         }

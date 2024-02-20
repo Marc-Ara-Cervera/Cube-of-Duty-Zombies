@@ -7,7 +7,9 @@ using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "Nueva Arma", menuName = "Arma")]
 public class Arma : ScriptableObject {
-    public string nombre;
+
+    [Header ("Variables de arma")]
+    public string str_nombre;
     public int int_daño;
     public int int_balas;
     public int int_cargadores;
@@ -16,11 +18,12 @@ public class Arma : ScriptableObject {
     public int int_cargadoresMax;
     public int int_cargadoresMaxFin;
     public int int_nivelArma;
+    public int int_precio;
     public bool bool_automatica;
-    public int precio;
 
-    private bool equipada;
+    private bool bool_equipada;
 
+    [Header("Sonido")]
     private AudioSource AS_sonidoDisparo;
     private AudioSource AS_sonidoRecarga;
     public AudioClip AC_sonidoDisparo;
@@ -70,7 +73,7 @@ public class Arma : ScriptableObject {
 
     public string getNombre()
     {
-        return this.nombre;
+        return this.str_nombre;
     }
 
     public void resetMunicion()
@@ -190,6 +193,6 @@ public class Arma : ScriptableObject {
 
     internal void setEquipada(bool v)
     {
-        equipada = v;
+        bool_equipada = v;
     }
 }

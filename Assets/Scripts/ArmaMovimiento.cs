@@ -4,58 +4,56 @@ using UnityEngine.InputSystem;
 
 public class ArmaMovimiento : MonoBehaviour
 {
-    private float walkShakeIntensity = 0.4f;
-    private float walkShakeSpeed = 3.5f;
-    private bool corriendo;
-    private bool caminando;
-    private Vector3 posicionInicial;
-    private Vector3 shakeOffset;
+    private float float_walkShakeIntensity = 0.4f;
+    private float float_walkShakeSpeed = 3.5f;
+    private bool bool_corriendo;
+    private bool bool_caminando;
+    private Vector3 v3_posicionInicial;
+    private Vector3 v3_shakeOffset;
     public ControladorPartida controlador_Partida;
     private Movimiento movimiento;
 
-    // Start is called before the first frame update
     void Start()
     {
-        posicionInicial = transform.localPosition;
+        v3_posicionInicial = transform.localPosition;
         movimiento = GameObject.FindGameObjectWithTag("Player").GetComponent<Movimiento>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!controlador_Partida.pausa)
         {
             ShakeMovimiento();
 
-            corriendo = movimiento.corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
-            caminando = !movimiento.corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
+            bool_corriendo = movimiento.corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
+            bool_caminando = !movimiento.corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
         }
     }
 
     void ShakeMovimiento()
     {
-        if (corriendo)
+        if (bool_corriendo)
         {
-            walkShakeIntensity = 0.04f;
-            walkShakeSpeed = 5f;
+            float_walkShakeIntensity = 0.04f;
+            float_walkShakeSpeed = 5f;
         }
-        else if(caminando)
+        else if(bool_caminando)
         {
-            walkShakeIntensity = 0.017f;
-            walkShakeSpeed = 2f;
+            float_walkShakeIntensity = 0.017f;
+            float_walkShakeSpeed = 2f;
         }
         else
         {
-            walkShakeIntensity = 0.01f;
-            walkShakeSpeed = 1f;
+            float_walkShakeIntensity = 0.01f;
+            float_walkShakeSpeed = 1f;
         }
 
-        float shakeAmountX = Mathf.Cos(Time.time * walkShakeSpeed) * walkShakeIntensity;
-        float shakeAmountY = Mathf.Cos(Time.time * walkShakeSpeed) * walkShakeIntensity;
+        float shakeAmountX = Mathf.Cos(Time.time * float_walkShakeSpeed) * float_walkShakeIntensity;
+        float shakeAmountY = Mathf.Cos(Time.time * float_walkShakeSpeed) * float_walkShakeIntensity;
 
         // Aplicar el temblor al arma
-        shakeOffset = new Vector3(shakeAmountX, shakeAmountY, 0.0f);
-        transform.localPosition = posicionInicial + shakeOffset;
+        v3_shakeOffset = new Vector3(shakeAmountX, shakeAmountY, 0.0f);
+        transform.localPosition = v3_posicionInicial + v3_shakeOffset;
     }
 }
 
