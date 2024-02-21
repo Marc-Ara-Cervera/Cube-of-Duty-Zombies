@@ -6,45 +6,47 @@ using UnityEngine.UI;
 
 public class EfectoHoverTexto : MonoBehaviour
 {
-    private TextMeshProUGUI tmp;
-    private Image slider;
-    private bool esSlider;
+    private TextMeshProUGUI TMP_UI;
+    private Image img_slider;
+
+    [Header("Variables")]
+    private bool bool_esSlider;
 
     void Start()
     {
         if (this.gameObject.name.Contains("Slider"))
         {
-            slider = GetComponentInChildren<Image>();
-            esSlider = true;
+            img_slider = GetComponentInChildren<Image>();
+            bool_esSlider = true;
         }
         else
         {
-            tmp = GetComponent<TextMeshProUGUI>();
-            esSlider = false;
+            TMP_UI = GetComponent<TextMeshProUGUI>();
+            bool_esSlider = false;
         }
     }
 
     public void Hover()
     {
-        if(!esSlider)
+        if(!bool_esSlider)
         {
-            tmp.color = new Color(217 / 255f, 114 / 255f, 28 / 255f);
+            TMP_UI.color = new Color(217 / 255f, 114 / 255f, 28 / 255f);
         }
         else
         {
-            slider.color = new Color(217 / 255f, 114 / 255f, 28 / 255f);
+            img_slider.color = new Color(217 / 255f, 114 / 255f, 28 / 255f);
         }
     }
 
     public void OutHover()
     {
-        if (!esSlider)
+        if (!bool_esSlider)
         {
-            tmp.color = new Color(217 / 255f, 207 / 255f, 204 / 255f);
+            TMP_UI.color = new Color(217 / 255f, 207 / 255f, 204 / 255f);
         }
         else
         {
-            slider.color = new Color(217 / 255f, 207 / 255f, 204 / 255f);
+            img_slider.color = new Color(217 / 255f, 207 / 255f, 204 / 255f);
         }
     }
 }

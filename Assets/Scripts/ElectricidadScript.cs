@@ -6,29 +6,32 @@ using UnityEngine.InputSystem;
 
 public class ElectricidadScript : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorPartida controladorPartida;
     private ControladorUI controladorUI;
-    private AudioSource audioSource;
-    private GameObject[] puertasElectricas;
     private PlayerInput playerInput;
-    private bool activado = false;
 
+    [Header("Objetos")]
+    private GameObject[] GO_puertasElectricas;
+
+    private bool bool_activado = false;
+
+    [Header("Audio")]
+    private AudioSource audioSource;
     public AudioClip[] audiosElectricidad;
-    //0 Electricidad_activar
-    //1 Electricidad_activada
 
     void Start()
     {
         controladorPartida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         controladorUI = GameObject.Find("ControladorPartida").GetComponent<ControladorUI>();
-        puertasElectricas = GameObject.FindGameObjectsWithTag("PuertaElectrica");
+        GO_puertasElectricas = GameObject.FindGameObjectsWithTag("PuertaElectrica");
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
         audioSource = GetComponent<AudioSource>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!activado && other.CompareTag("Player"))
+        if (!bool_activado && other.CompareTag("Player"))
         {
             controladorUI.textoElectricidad(true);
         }
@@ -43,7 +46,7 @@ public class ElectricidadScript : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (!activado && other.CompareTag("Player"))
+        if (!bool_activado && other.CompareTag("Player"))
         {
             if (playerInput.actions["Interactuar"].WasPressedThisFrame())
             {
@@ -57,8 +60,8 @@ public class ElectricidadScript : MonoBehaviour
         this.GetComponentInParent<Animator>().Play("Electricidad_activar");
         audioSource.clip = audiosElectricidad[0];
         audioSource.Play();
-        activado = true;
-        foreach(GameObject puertaElectrica in puertasElectricas)
+        bool_activado = true;
+        foreach(GameObject puertaElectrica in GO_puertasElectricas)
         {
             puertaElectrica.GetComponent<puertaElectricaScript>().activar();
         }

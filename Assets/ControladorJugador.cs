@@ -4,22 +4,20 @@ using UnityEngine;
 
 public class ControladorJugador : MonoBehaviour
 {
-    public float float_vida;
-    public int int_vidaInicial;
-
+    [Header("Variables")]
+    private float float_contcuración = 4;
     public float float_velocidadFinal;
+    public float float_vida;
+    public float float_multVelocidad = 1;
+    public float float_multRecarga = 1;
+    public int int_vidaInicial;
+    public bool bool_ocupado = false;
 
-    private float cont_curación = 4;
-
-    public float mult_velocidad = 1;
-    public float mult_recarga = 1;
-
+    [Header("Scripts")]
     public GameObject GO_camara;
     public Movimiento movimiento;
     public ControladorPartida controlador_Partida;
     public ControladorUI controlador_UI;
-
-    public bool ocupado = false;
 
     void Start()
     {
@@ -29,17 +27,17 @@ public class ControladorJugador : MonoBehaviour
 
     void Update()
     {
-        float_velocidadFinal = movimiento.velocidad * mult_velocidad;
+        float_velocidadFinal = movimiento.float_velocidad * float_multVelocidad;
         
         if (!controlador_Partida.pausa)
         {
-            if (cont_curación >= 5)
+            if (float_contcuración >= 5)
             {
                 StartCoroutine(curarCoroutine());
             }
             else
             {
-                cont_curación += Time.deltaTime;
+                float_contcuración += Time.deltaTime;
             }
         }
     }
@@ -48,7 +46,7 @@ public class ControladorJugador : MonoBehaviour
     {
         float_vida -= daño;
         controlador_UI.animacionGolpe(true);
-        cont_curación = 0;
+        float_contcuración = 0;
         if (float_vida <= 0)
         {
             controlador_Partida.gameOver();

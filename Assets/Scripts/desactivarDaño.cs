@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class desactivarDaño : MonoBehaviour
 {
+    [Header("Animación")]
     Animator animator;
+
     void Start()
     {
         animator = GetComponent<Animator>();

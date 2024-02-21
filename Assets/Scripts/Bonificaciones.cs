@@ -6,11 +6,16 @@ using UnityEngine.ProBuilder.Shapes;
 
 public class Bonificaciones : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorPartida controlador_Partida;
-    private float cont_Destruccion = 60;
+
+    [Header("Variabes")]
+    private float float_contDestruccion = 60;
+
+    [Header("Audio")]
     private AudioSource AS_Potenciador;
-    public AudioClip sonidoCoger;
-    // Start is called before the first frame update
+    public AudioClip AC_Coger;
+
     void Start()
     {
         AS_Potenciador = GameObject.Find("AS_Potenciador").GetComponent<AudioSource>();
@@ -26,11 +31,11 @@ public class Bonificaciones : MonoBehaviour
         }
         else
         {
-            cont_Destruccion -= Time.deltaTime;
+            float_contDestruccion -= Time.deltaTime;
             transform.Rotate(0, 1, 0);
         }
 
-        if(cont_Destruccion <= 0)
+        if(float_contDestruccion <= 0)
         {
             Destroy(gameObject);
         }
@@ -58,7 +63,7 @@ public class Bonificaciones : MonoBehaviour
                 controlador_Partida.EmpezarCorrutinaIK();
             }
 
-            AS_Potenciador.clip = sonidoCoger;
+            AS_Potenciador.clip = AC_Coger;
             AS_Potenciador.Play();
             Destroy(gameObject);
         }

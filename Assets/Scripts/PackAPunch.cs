@@ -6,16 +6,14 @@ using UnityEngine.InputSystem;
 
 public class PackAPunch : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorPartida controlador_Partida;
     private Inventario inventario;
-    private GameObject puerta;
-    private AudioSource audioSource;
     private PlayerInput playerInput;
+
+    [Header("Audio")]
+    private AudioSource audioSource;
     public AudioClip[] audiosCompra;
-    //0 terminado
-    //1 denegado
-    //2 mejorando
-    //3 devolver
 
     public int coste;
     public string nombre;

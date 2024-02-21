@@ -5,12 +5,18 @@ using UnityEngine.InputSystem;
 
 public class PuertaScript : MonoBehaviour
 {
+
+    [Header("Scripts")]
     private ControladorPartida controlador_Partida;
-    private bool comprado = false;
-    private Animator anim_puerta;
+    private PlayerInput playerInput;
+
+    [Header("Variables")]
+    private bool bool_comprado = false;
+    private Animator animator_puerta;
+
+    [Header("Audio")]
     private AudioSource audioSource;
     public AudioClip[] audiosCompra;
-    private PlayerInput playerInput;
 
     public int coste;
     void Start()
@@ -18,7 +24,7 @@ public class PuertaScript : MonoBehaviour
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         audioSource = GetComponent<AudioSource>();
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
-        anim_puerta = this.GetComponentInChildren<Animator>();
+        animator_puerta = this.GetComponentInChildren<Animator>();
     }
 
     void OnTriggerStay(Collider other)
@@ -26,7 +32,7 @@ public class PuertaScript : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            if (!comprado)
+            if (!bool_comprado)
             {
                 controlador_Partida.textoParaComprar("", coste, true);
                 if (playerInput.actions["Interactuar"].WasPressedThisFrame())
@@ -58,8 +64,8 @@ public class PuertaScript : MonoBehaviour
 
     private void comprar()
     {
-        anim_puerta.SetBool("PuertaAbierta", true);
-        comprado = true;
+        animator_puerta.SetBool("PuertaAbierta", true);
+        bool_comprado = true;
         controlador_Partida.textoParaComprarDesactivar();
     }
 }

@@ -6,10 +6,15 @@ using UnityEngine.AI;
 
 public class SpawnZombies : MonoBehaviour
 {
-    public GameObject zombie;
-    public GameObject barrera;
+    [Header("Scripts")]
     public zonaScript zona;
     private ControladorPartida controlador_Partida;
+
+    [Header("Objetos")]
+    public GameObject zombie;
+    public GameObject barrera;
+
+    [Header("Variables")]
     private float tempSpawn = 4;
 
     void Start()
@@ -30,7 +35,7 @@ public class SpawnZombies : MonoBehaviour
             {
                 if (controlador_Partida.zombiesSpawneados < controlador_Partida.zombiesRonda)
                 {
-                    if (zona.jugadorDentro)
+                    if (zona.bool_jugadorDentro)
                     {
                         tempSpawn = Random.Range(2.5f, 7);
                         spawnear();

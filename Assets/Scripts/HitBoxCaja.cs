@@ -8,21 +8,27 @@ using Random = UnityEngine.Random;
 
 public class HitBoxCaja : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorPartida controlador_Partida;
     private ControladorJugador controlador_Jugador;
     private ControladorUI controlador_UI;
+    private Inventario inventario;
+    private PlayerInput playerInput;
+    private Animator animator;
+
+    [Header("Objetos")]
     public GameObject[] armasdisponibles;
     private GameObject GO_arma;
-    private Inventario inventario;
-    private AudioSource audioSource;
-    public AudioClip[] audiosCompra;
-    private Animator animator;
+    private GameObject armaAequipar;
+
+    [Header("Variables")]
+    private Transform SpawnArma;
     private bool esperando = false;
     private bool ocupado = false;
-    private GameObject armaAequipar;
-    private Transform SpawnArma;
     private bool cajaActiva = true;
-    private PlayerInput playerInput;
+
+    private AudioSource audioSource;
+    public AudioClip[] audiosCompra;
 
     void Start()
     {

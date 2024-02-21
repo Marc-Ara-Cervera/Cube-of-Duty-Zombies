@@ -5,20 +5,22 @@ using UnityEngine.InputSystem;
 
 public class DoubleTap : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorPartida controlador_Partida;
-    private ControladorJugador controlador_Jugador;
-    public bool comprado = false;
-    private GameObject puerta;
+    private PlayerInput playerInput;
+    public Sprite imagenVentaja;
+
+    [Header("Audio")]
     private AudioSource audioSource;
     public AudioClip[] audiosCompra;
-    public Sprite imagenVentaja;
-    private PlayerInput playerInput;
 
-    public int coste;
-    public string nombre;
+    [Header("Variables")]
+    public bool boo_comprado = false;
+    public int int_coste;
+    public string str_nombre;
+
     void Start()
     {
-        controlador_Jugador = GameObject.Find("Jugador").GetComponent<ControladorJugador>();
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         audioSource = GetComponent<AudioSource>();
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
@@ -29,14 +31,14 @@ public class DoubleTap : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            if (!comprado)
+            if (!boo_comprado)
             {
-                controlador_Partida.textoParaComprar(nombre, coste, false);
+                controlador_Partida.textoParaComprar(str_nombre, int_coste, false);
                 if (playerInput.actions["Interactuar"].WasPressedThisFrame())
                 {
-                    if (controlador_Partida.int_puntos >= coste)
+                    if (controlador_Partida.int_puntos >= int_coste)
                     {
-                        controlador_Partida.restarPuntos(coste);
+                        controlador_Partida.restarPuntos(int_coste);
                         audioSource.clip = audiosCompra[0];
                         comprar();
 
@@ -64,7 +66,7 @@ public class DoubleTap : MonoBehaviour
         }
         controlador_Partida.activarVentaja(imagenVentaja);
 
-        comprado = true;
+        boo_comprado = true;
         controlador_Partida.textoParaComprarDesactivar();
     }
 }

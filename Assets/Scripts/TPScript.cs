@@ -8,22 +8,22 @@ using UnityEngine.InputSystem;
 
 public class TPScript : MonoBehaviour
 {
+    [Header ("Scripts")]
     private ControladorPartida controladorPartida;
     private ControladorUI controladorUI;
+    private PlayerInput playerInput;
 
+    [Header("Objetos")]
+    public GameObject[] GO_teletransportadores;
+
+    [Header("Audio")]
     private AudioSource audioSource;
-    public GameObject[] teletransportadores;
-    private Transform puntoTP;
-    private bool activo = false;
-    private bool jugadorDentro = false;
-    private PlayerInput playerInput;              
-
     public AudioClip[] audiosTeletransporte;
-    //0 activar
-    //1 teletransporte
-    //2 enviar
-    //3 recibir
-    //4 fallo
+
+    [Header("Variables")]
+    private bool bool_activo = false;
+    private bool bool_jugadorDentro = false;   
+    private Transform transform_puntoTP;  
 
     void Start()
     {
@@ -31,14 +31,14 @@ public class TPScript : MonoBehaviour
         controladorUI = controladorPartida.gameObject.GetComponent<ControladorUI>();
         audioSource = GetComponent<AudioSource>();
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
-        teletransportadores = eliminarEste();
-        puntoTP = gameObject.transform.parent.transform.GetChild(1).transform;
+        GO_teletransportadores = eliminarEste();
+        transform_puntoTP = gameObject.transform.parent.transform.GetChild(1).transform;
     }
 
     private GameObject[] eliminarEste()
     {
-        teletransportadores = GameObject.FindGameObjectsWithTag("TP");
-        List<GameObject> tps = teletransportadores.ToList();
+        GO_teletransportadores = GameObject.FindGameObjectsWithTag("TP");
+        List<GameObject> tps = GO_teletransportadores.ToList();
         tps.Remove(this.gameObject.transform.parent.gameObject);
         return tps.ToArray();
     }
@@ -47,8 +47,8 @@ public class TPScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            jugadorDentro = true;
-            if (controladorPartida.electricidadActivada && !activo)
+            bool_jugadorDentro = true;
+            if (controladorPartida.electricidadActivada && !bool_activo)
             {
                 controladorUI.textoTeletransporte(true);
             }
@@ -58,14 +58,14 @@ public class TPScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            jugadorDentro = false;
+            bool_jugadorDentro = false;
             controladorUI.textoTeletransporte(false);
         }
     }
 
     private void OnTriggerStay(Collider other)
     {
-        if (controladorPartida.electricidadActivada && other.CompareTag("Player") && !activo)
+        if (controladorPartida.electricidadActivada && other.CompareTag("Player") && !bool_activo)
         {
             if (playerInput.actions["Interactuar"].WasPressedThisFrame())
             {
@@ -76,7 +76,7 @@ public class TPScript : MonoBehaviour
 
     IEnumerator activar()
     {
-        activo = true;
+        bool_activo = true;
         controladorUI.textoTeletransporte(false);
         audioSource.clip = audiosTeletransporte[0];
         audioSource.loop = false;
@@ -85,7 +85,7 @@ public class TPScript : MonoBehaviour
         audioSource.clip = audiosTeletransporte[2];
         audioSource.Play();
         yield return new WaitForSeconds(2);
-        if (jugadorDentro)
+        if (bool_jugadorDentro)
         {
             controladorUI.activarEfectoTP(true);
             audioSource.clip = audiosTeletransporte[1];
@@ -96,7 +96,7 @@ public class TPScript : MonoBehaviour
             audioSource.Stop();
             controladorUI.activarEfectoTP(false);
             controladorPartida.pausa = false;
-            teletransportadores[UnityEngine.Random.Range(0, teletransportadores.Length)].GetComponentInChildren<TPScript>().recibir();
+            GO_teletransportadores[UnityEngine.Random.Range(0, GO_teletransportadores.Length)].GetComponentInChildren<TPScript>().recibir();
             controladorUI.activarCursor(false);
         }
         else
@@ -105,7 +105,7 @@ public class TPScript : MonoBehaviour
             audioSource.loop = false;
             audioSource.Play();
         }
-        activo = false;
+        bool_activo = false;
     }
 
     public void recibir()
@@ -114,6 +114,6 @@ public class TPScript : MonoBehaviour
         audioSource.loop = false;
         audioSource.Play();
         GameObject Jugador = GameObject.Find("Jugador");
-        Jugador.transform.position = puntoTP.position;
+        Jugador.transform.position = transform_puntoTP.position;
     }
 }

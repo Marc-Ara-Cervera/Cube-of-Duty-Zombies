@@ -25,8 +25,8 @@ public class ArmaMovimiento : MonoBehaviour
         {
             ShakeMovimiento();
 
-            bool_corriendo = movimiento.corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
-            bool_caminando = !movimiento.corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
+            bool_corriendo = movimiento.bool_corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
+            bool_caminando = !movimiento.bool_corriendo && movimiento.playerInput.actions["Movimiento"].ReadValue<Vector2>() != new Vector2(0, 0);
         }
     }
 

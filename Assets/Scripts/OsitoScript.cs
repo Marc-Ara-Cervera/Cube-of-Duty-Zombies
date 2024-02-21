@@ -11,6 +11,5 @@ public class OsitoScript : MonoBehaviour
     {
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         controlador_Partida.activarCajaAleatoria(GetComponentInParent<HitBoxCaja>().getNumCaja());
-    }
-
+    } 
 }

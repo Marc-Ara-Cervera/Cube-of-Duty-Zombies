@@ -6,18 +6,23 @@ using UnityEngine.InputSystem;
 
 public class AtaqueCaC : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorJugador controladorJugador;
+    private PlayerInput playerInput;
 
-    private float temporizadorAtaque = 3f;
+    [Header("Objetos")]
     public Camera cam;
     public Animator animator;
     public MeshRenderer mrCuchillo;
     public GameObject GO_Arma;
 
-    public AudioClip cuchilloAcierto;
-    public AudioClip cuchilloFallo;
+    [Header("Variables")]
+    private float float_temporizadorAtaque = 3f;
 
-    private PlayerInput playerInput;
+    [Header("Audio")]
+    public AudioClip AC_cuchilloAcierto;
+    public AudioClip AC_cuchilloFallo;
+
 
     // Start is called before the first frame update
     void Start()
@@ -30,13 +35,13 @@ public class AtaqueCaC : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (playerInput.actions["Acuchillar"].WasPressedThisFrame() && temporizadorAtaque <= 0 && !(playerInput.actions["Disparar"].WasPressedThisFrame()) && !controladorJugador.ocupado)
+        if (playerInput.actions["Acuchillar"].WasPressedThisFrame() && float_temporizadorAtaque <= 0 && !(playerInput.actions["Disparar"].WasPressedThisFrame()) && !controladorJugador.bool_ocupado)
         {
             GO_Arma.SetActive(false);
             mrCuchillo.enabled = true;
             animator.SetBool("Acuchillar", true);
         }
-        temporizadorAtaque -= Time.deltaTime;
+        float_temporizadorAtaque -= Time.deltaTime;
     }
 
     public void ataque()
@@ -51,7 +56,7 @@ public class AtaqueCaC : MonoBehaviour
             if (impacto[i].transform.CompareTag("Zombie"))
             {
                 impacto[i].transform.GetComponent<ZombieScript>().recibirDaño(20f);
-                this.GetComponent<AudioSource>().clip = cuchilloAcierto;
+                this.GetComponent<AudioSource>().clip = AC_cuchilloAcierto;
                 aciertoEncontrado = true;
                 break;
             }
@@ -59,7 +64,7 @@ public class AtaqueCaC : MonoBehaviour
 
         if (!aciertoEncontrado)
         {
-            this.GetComponent<AudioSource>().clip = cuchilloFallo;
+            this.GetComponent<AudioSource>().clip = AC_cuchilloFallo;
         }
 
         this.GetComponent<AudioSource>().Play();
@@ -76,6 +81,6 @@ public class AtaqueCaC : MonoBehaviour
 
     private void setTempAtaque()
     {
-        temporizadorAtaque = 1;
+        float_temporizadorAtaque = 1;
     }
 }

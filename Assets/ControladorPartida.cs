@@ -269,7 +269,7 @@ public class ControladorPartida : MonoBehaviour
         yield return new WaitForSeconds(30f);
         Debug.Log("Fin de espera");
         controlador_UI.ImgIKActivo(false);
-        if (dtScript.comprado)
+        if (dtScript.boo_comprado)
         {
             mult_Daño = 2;
         }

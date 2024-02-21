@@ -7,11 +7,16 @@ using UnityEngine.InputSystem;
 
 public class Inventario : MonoBehaviour
 {
-    private List<GameObject> armasEquipadas = new List<GameObject>();
+    [Header("Scripts")]
     private ControladorUI controladorUI;
     private ControladorJugador controladorJugador;
-    public bool bool_permitirCambioArma;
     private PlayerInput playerInput;
+
+    [Header("GameObject")]
+    private List<GameObject> armasEquipadas = new List<GameObject>();
+
+    [Header("Variables")]
+    public bool bool_permitirCambioArma;
 
     private void Start()
     {
@@ -26,7 +31,7 @@ public class Inventario : MonoBehaviour
 
     private void Update()
     {
-        if (playerInput.actions["CambiarArma"].WasPressedThisFrame() && bool_permitirCambioArma && !controladorJugador.ocupado)
+        if (playerInput.actions["CambiarArma"].WasPressedThisFrame() && bool_permitirCambioArma && !controladorJugador.bool_ocupado)
         {
             CambiarArmaEquipada();
         }

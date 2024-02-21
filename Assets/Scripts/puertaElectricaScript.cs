@@ -5,18 +5,20 @@ using UnityEngine;
 
 public class puertaElectricaScript : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorPartida controlador_Partida;
     private ControladorUI controlador_UI;
-    private bool activado = false;
+
+    [Header("Objetos")]
     private GameObject puerta;
-    private AudioSource audioSource;
-    public AudioClip[] audiosActivación;
+
+    [Header("Variables")]
+    private bool activado = false;
 
     void Start()
     {
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         controlador_UI = GameObject.Find("ControladorPartida").GetComponent<ControladorUI>();
-        audioSource = GetComponent<AudioSource>();
         puerta = this.transform.GetChild(3).gameObject;
     }
 

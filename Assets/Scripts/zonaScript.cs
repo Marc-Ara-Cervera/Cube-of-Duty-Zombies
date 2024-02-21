@@ -4,14 +4,14 @@ using UnityEngine;
 
 public class zonaScript : MonoBehaviour
 {
-    public bool jugadorDentro;
+    public bool bool_jugadorDentro;
 
-    // Start is called before the first frame update
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            jugadorDentro = true;
+            bool_jugadorDentro = true;
         }
     }
 
@@ -19,7 +19,7 @@ public class zonaScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            jugadorDentro = false;
+            bool_jugadorDentro = false;
         }
     }
 }

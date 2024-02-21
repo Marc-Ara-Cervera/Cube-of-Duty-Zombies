@@ -4,12 +4,13 @@ using UnityEngine;
 
 public class MaderaScript : MonoBehaviour
 {
+    [Header("Audio")]
     private AudioSource audioSource;
-    
     public AudioClip[] audiosColocar;
     public AudioClip audioFlotar;
 
-    public bool reparada = true;
+    [Header("Variables")]
+    public bool bool_reparada = true;
 
     void Start()
     {
@@ -18,7 +19,7 @@ public class MaderaScript : MonoBehaviour
 
     public void romper()
     {
-        reparada = false;
+        bool_reparada = false;
     }
 
     public string colocarMadera()

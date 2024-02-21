@@ -8,28 +8,28 @@ using UnityEngine.UI;
 
 public class ArmaScript : MonoBehaviour
 {
-    public Arma arma;
-    private Camera camara;
-
+    [Header ("Scripts")]
     private ControladorUI controlador_UI;
     private ControladorPartida controlador_Partida;
     private ControladorJugador controlador_Jugador;
     private Inventario inventario;
+    private PlayerInput playerInput;
+    public Arma arma;
 
+    [Header ("Audio")]
     internal AudioSource AS_sonidoDisparo;
     internal AudioSource AS_sonidoRecarga;
 
+    [Header ("Animación")]
     private Animator animator;
 
-    private PlayerInput playerInput;
-
-    private bool disparando = false;
-    private bool recargando = false;
+    [Header ("Variables")]
+    private bool bool_disparando = false;
+    private bool bool_recargando = false;
 
     // Start is called before the first frame update
     void Start()
     {
-        camara = GetComponentInParent<Camera>();
         playerInput = GetComponentInParent<PlayerInput>();
         AS_sonidoDisparo = GameObject.Find("SonidoDisparo").GetComponent<AudioSource>();
         AS_sonidoRecarga = GameObject.Find("SonidoRecarga").GetComponent<AudioSource>();
@@ -56,11 +56,11 @@ public class ArmaScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (disparando || recargando)
+        if (bool_disparando || bool_recargando)
         {
             try
             {
-                controlador_Jugador.ocupado = true;
+                controlador_Jugador.bool_ocupado = true;
             }
             catch { }
         }
@@ -68,7 +68,7 @@ public class ArmaScript : MonoBehaviour
         {
             try
             {
-                controlador_Jugador.ocupado= false;
+                controlador_Jugador.bool_ocupado= false;
             }
             catch { }
 
@@ -86,7 +86,7 @@ public class ArmaScript : MonoBehaviour
                 //Disparar
                 if (!arma.getAtomatica())
                 {
-                    if (!disparando && !recargando)
+                    if (!bool_disparando && !bool_recargando)
                     {
                         if (playerInput.actions["Disparar"].WasPressedThisFrame() && arma.getBalas() > 0)
                         {
@@ -95,7 +95,7 @@ public class ArmaScript : MonoBehaviour
                                 if (inventario.ObtenerEquipada().GetComponent<ArmaScript>().getArma().getNombre().Equals(this.getArma().getNombre()))
                                 {
                                     animator.Play("Disparar");
-                                    disparando = true;
+                                    bool_disparando = true;
                                 }
                             }
                             catch { }
@@ -109,7 +109,7 @@ public class ArmaScript : MonoBehaviour
                 }
                 else
                 {
-                    if (!disparando && !recargando)
+                    if (!bool_disparando && !bool_recargando)
                     {
                         if (playerInput.actions["Disparar"].IsPressed() && arma.getBalas() > 0)
                         {
@@ -118,7 +118,7 @@ public class ArmaScript : MonoBehaviour
                                 if (inventario.ObtenerEquipada().GetComponent<ArmaScript>().getArma().getNombre().Equals(this.getArma().getNombre()))
                                 {
                                     animator.Play("Disparar");
-                                    disparando = true;
+                                    bool_disparando = true;
                                 }
                             }
                             catch {}
@@ -141,11 +141,11 @@ public class ArmaScript : MonoBehaviour
                 if (playerInput.actions["Disparar"].WasPressedThisFrame() && arma.int_balas > 0 && arma.bool_automatica)
                 {
                     AS_sonidoDisparo.Stop();
-                    disparando = false;
+                    bool_disparando = false;
                 }
 
                 //Recargar
-                if (playerInput.actions["Recargar"].WasPressedThisFrame() && !playerInput.actions["Disparar"].WasPressedThisFrame() && !disparando && !recargando)
+                if (playerInput.actions["Recargar"].WasPressedThisFrame() && !playerInput.actions["Disparar"].WasPressedThisFrame() && !bool_disparando && !bool_recargando)
                 {
                     recargar();
                 }
@@ -164,9 +164,9 @@ public class ArmaScript : MonoBehaviour
         {
             controlador_Partida.jugadorDisponible = false;
             AS_sonidoDisparo.Stop();
-            animator.speed = 1 * controlador_Jugador.mult_recarga;
+            animator.speed = 1 * controlador_Jugador.float_multRecarga;
             animator.Play("Recargar");
-            recargando = true;
+            bool_recargando = true;
         }
     }
 
@@ -174,7 +174,7 @@ public class ArmaScript : MonoBehaviour
     {
         arma.EsperarRecarga();
         animator.speed = 1;
-        recargando = false;
+        bool_recargando = false;
     }
 
     public void refrescarMunicion()
@@ -191,17 +191,17 @@ public class ArmaScript : MonoBehaviour
     {
 
         arma.disparo(GetComponentInParent<Camera>());
-        disparando = true;
+        bool_disparando = true;
     }
 
     public void desactDisparar()
     {
-        disparando = false;
+        bool_disparando = false;
     }
 
     public void desactRecargar()
     {
-        recargando = false;
+        bool_recargando = false;
     }
 
     internal void quitarCargador()

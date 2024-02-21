@@ -5,16 +5,22 @@ using UnityEngine.InputSystem;
 
 public class Juggernog : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorPartida controlador_Partida;
     private ControladorJugador controlador_Jugador;
-    private bool comprado = false;
-    private GameObject puerta;
+    private PlayerInput playerInput;
+
+    [Header("Objetos")]
+    public Sprite img_Ventaja;
+
+    [Header("Variables")]
+    private bool bool_comprado = false;
+    public int int_coste;
+    public string str_nombre;
+
+    [Header("Audio")]
     private AudioSource audioSource;
     public AudioClip[] audiosCompra;
-    public Sprite imagenVentaja;
-    private PlayerInput playerInput;
-    public int coste;
-    public string nombre;
     void Start()
     {
         controlador_Jugador = GameObject.Find("Jugador").GetComponent<ControladorJugador>();
@@ -28,14 +34,14 @@ public class Juggernog : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            if (!comprado)
+            if (!bool_comprado)
             {
-                controlador_Partida.textoParaComprar(nombre, coste, false);
+                controlador_Partida.textoParaComprar(str_nombre, int_coste, false);
                 if (playerInput.actions["Interactuar"].WasPressedThisFrame())
                 {
-                    if (controlador_Partida.int_puntos >= coste)
+                    if (controlador_Partida.int_puntos >= int_coste)
                     {
-                        controlador_Partida.restarPuntos(coste);
+                        controlador_Partida.restarPuntos(int_coste);
                         audioSource.clip = audiosCompra[0];
                         comprar();
 
@@ -58,9 +64,9 @@ public class Juggernog : MonoBehaviour
     private void comprar()
     {
         controlador_Jugador.int_vidaInicial = 250;
-        controlador_Partida.activarVentaja(imagenVentaja);
+        controlador_Partida.activarVentaja(img_Ventaja);
 
-        comprado = true;
+        bool_comprado = true;
         controlador_Partida.textoParaComprarDesactivar();
     }
 }

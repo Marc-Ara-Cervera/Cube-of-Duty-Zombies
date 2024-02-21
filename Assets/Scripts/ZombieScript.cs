@@ -6,43 +6,48 @@ using UnityEngine.AI;
 
 public class ZombieScript : MonoBehaviour
 {
-    //public CharacterController zcc;
+
+    [Header("Scripts")]
     public NavMeshAgent nma;
-    private Transform transformJugador;
-    private Transform transformBarrera;
-    private GameObject jugador;
     private ControladorPartida controlador_Partida;
     private ControladorJugador controlador_Jugador;
-    private float vida;
-    public float tempAtaque = 5;
-    public AudioClip[] gruñidos;
-    private AudioSource AudioSource;
     private Animator animator;
-    private float daño;
-    public GameObject[] potenciadores;
-    public GameObject posicionPotenciador;
-    
     private BarreraScript script_barrera;
-    private bool perseguirJugador = true;
 
-    private float GSpeed;
-    private float GDaño;
+    [Header("Objetos")]
+    private GameObject GO_jugador;
+    public GameObject[] GO_potenciadores;
+    public GameObject GO_posicionPotenciador;
 
-    // Start is called before the first frame update
+    [Header("Audio")]
+    private AudioSource AudioSource;
+    public AudioClip[] AC_gruñidos;
+
+    [Header("Variables")]
+    private Transform transform_Jugador;
+    private Transform transform_Barrera;
+    private bool bool_perseguirJugador = true;
+    private float float_daño;
+    private float float_vida;
+    public float float_tempAtaque = 5;
+    private float float_GSpeed;
+    private float float_GDaño;
+
+
     void Start()
     {
         animator = this.GetComponent<Animator>();
-        jugador = GameObject.Find("Jugador");
+        GO_jugador = GameObject.Find("Jugador");
         AudioSource = this.GetComponentInChildren<AudioSource>();
-        controlador_Jugador = jugador.GetComponent<ControladorJugador>();
+        controlador_Jugador = GO_jugador.GetComponent<ControladorJugador>();
         controlador_Partida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
-        transformJugador = jugador.transform;
-        vida = controlador_Partida.getStatsZombies()[0];
-        daño = controlador_Partida.getStatsZombies()[1];
+        transform_Jugador = GO_jugador.transform;
+        float_vida = controlador_Partida.getStatsZombies()[0];
+        float_daño = controlador_Partida.getStatsZombies()[1];
         nma.speed = controlador_Partida.getStatsZombies()[2];
         InvokeRepeating("gruñir", 3, Random.Range(3f, 30f));
 
-        if (GSpeed > 2)
+        if (float_GSpeed > 2)
         {
             animator.SetBool("Caminar", false);
             animator.SetBool("Correr", true);
@@ -55,8 +60,8 @@ public class ZombieScript : MonoBehaviour
             animator.Play("Caminar");
         }
 
-        GSpeed = nma.speed;
-        GDaño = daño;
+        float_GSpeed = nma.speed;
+        float_GDaño = float_daño;
     }
 
     // Update is called once per frame
@@ -67,7 +72,7 @@ public class ZombieScript : MonoBehaviour
         if (controlador_Partida.pausa || controlador_Partida.boolgameOver)
         {
             nma.speed = 0;
-            daño = 0;
+            float_daño = 0;
         }
         else
         {
@@ -81,18 +86,18 @@ public class ZombieScript : MonoBehaviour
             }
             else
             {
-                nma.speed = GSpeed;
+                nma.speed = float_GSpeed;
             }
 
-            daño = GDaño;
+            float_daño = float_GDaño;
         }
         
         //Destruir el zombie cuando su vida llegue a 0
-        if(vida <= 0)
+        if(float_vida <= 0)
         {
             if(Random.RandomRange(0, 100) <= 5)
             {
-                Instantiate(potenciadores[Random.RandomRange(0,potenciadores.Length)], posicionPotenciador.transform.position, Quaternion.identity);
+                Instantiate(GO_potenciadores[Random.RandomRange(0,GO_potenciadores.Length)], GO_posicionPotenciador.transform.position, Quaternion.identity);
             }
             controlador_Partida.sumarPuntos(100);
             controlador_Partida.zombiesActuales -= 1;
@@ -102,17 +107,17 @@ public class ZombieScript : MonoBehaviour
         }
         else
         {
-            if(!controlador_Partida.boolgameOver && perseguirJugador)
+            if(!controlador_Partida.boolgameOver && bool_perseguirJugador)
             {
                 //Perseguir al objetivo
-                nma.destination = transformJugador.position;
+                nma.destination = transform_Jugador.position;
 
-            } else if (!controlador_Partida.boolgameOver && !perseguirJugador)
+            } else if (!controlador_Partida.boolgameOver && !bool_perseguirJugador)
             {
-                nma.destination = transformBarrera.position;
-                if (script_barrera.destruida)
+                nma.destination = transform_Barrera.position;
+                if (script_barrera.bool_destruida)
                 {
-                    perseguirJugador = true;
+                    bool_perseguirJugador = true;
                 }
             }
         }
@@ -120,32 +125,32 @@ public class ZombieScript : MonoBehaviour
 
     private void gruñir()
     {
-        AudioSource.clip = gruñidos[Random.Range(0, gruñidos.Length)];
+        AudioSource.clip = AC_gruñidos[Random.Range(0, AC_gruñidos.Length)];
         AudioSource.Play();
     }
 
     public void recibirDaño(float daño)
     {
-        vida -= daño * controlador_Partida.mult_Daño;
+        float_vida -= daño * controlador_Partida.mult_Daño;
     }
 
     internal void configurarBarrera(GameObject barrera)
     {
         script_barrera = barrera.GetComponent<BarreraScript>();
-        if(barrera != null && !script_barrera.destruida)
+        if(barrera != null && !script_barrera.bool_destruida)
         {
-            transformBarrera = barrera.transform;
-            perseguirJugador = false;
+            transform_Barrera = barrera.transform;
+            bool_perseguirJugador = false;
         }
         else
         {
-            perseguirJugador = true;
+            bool_perseguirJugador = true;
         }
     }
 
     internal float getVelocidad()
     {
-        return GSpeed;
+        return float_GSpeed;
     }
 
     private void OnTriggerStay(Collider other)
@@ -153,28 +158,28 @@ public class ZombieScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             //Temporizador de ataque
-            if (tempAtaque > 0)
+            if (float_tempAtaque > 0)
             {
-                tempAtaque -= Time.deltaTime;
+                float_tempAtaque -= Time.deltaTime;
             }
             else
             {
                 StartCoroutine(atacar(true));
-                tempAtaque = 4;
+                float_tempAtaque = 4;
             }
         }else if (other.CompareTag("Barrera") && !(script_barrera.IsUnityNull()))
         {
             //Temporizador de ataque
-            if (tempAtaque > 0)
+            if (float_tempAtaque > 0)
             {
-                tempAtaque -= Time.deltaTime;
+                float_tempAtaque -= Time.deltaTime;
             }
             else
             {
-                if (!script_barrera.destruida)
+                if (!script_barrera.bool_destruida)
                 {
                     StartCoroutine(atacar(false));
-                    tempAtaque = 4;
+                    float_tempAtaque = 4;
                 }
             }
         }
@@ -184,7 +189,7 @@ public class ZombieScript : MonoBehaviour
     {
         if (other.CompareTag("Player") || other.CompareTag("Barrera"))
         {
-            if (GSpeed > 2)
+            if (float_GSpeed > 2)
             {
                 animator.SetBool("Caminar", false);
                 animator.SetBool("Correr", true);
@@ -206,7 +211,7 @@ public class ZombieScript : MonoBehaviour
             animator.Play("Base");
             animator.SetBool("Caminar", false);
             animator.SetBool("Correr", false);
-            tempAtaque = 1;
+            float_tempAtaque = 1;
         }
     }
 
@@ -218,11 +223,11 @@ public class ZombieScript : MonoBehaviour
             yield return new WaitForSeconds(0.45f);
             if (jugador)
             {
-                controlador_Jugador.restarVida(daño);
+                controlador_Jugador.restarVida(float_daño);
             }
             else
             {
-                script_barrera.restarVida(daño);
+                script_barrera.restarVida(float_daño);
             }
         }
 

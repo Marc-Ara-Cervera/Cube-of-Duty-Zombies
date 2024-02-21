@@ -5,17 +5,25 @@ using UnityEngine.InputSystem;
 
 public class StaminUp : MonoBehaviour
 {
+    [Header("Script")]
     private ControladorPartida controlador_Partida;
     private ControladorJugador controlador_Jugador;
-    private bool comprado = false;
-    private GameObject puerta;
-    private AudioSource audioSource;
-    public AudioClip[] audiosCompra;
-    public Sprite imagenVentaja;
     private PlayerInput playerInput;
 
-    public int coste;
-    public string nombre;
+    [Header("GameObject")]
+    private GameObject puerta;
+    public Sprite imagenVentaja;
+
+    [Header("Audio")]
+    public AudioSource AS_Recarga;
+    private AudioSource audioSource;
+    public AudioClip[] audiosCompra;
+
+    [Header("Variables")]
+    private bool bool_comprado = false;
+    public int int_coste;
+    public string string_nombre;
+
     void Start()
     {
         controlador_Jugador = GameObject.Find("Jugador").GetComponent<ControladorJugador>();
@@ -29,14 +37,14 @@ public class StaminUp : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            if (!comprado)
+            if (!bool_comprado)
             {
-                controlador_Partida.textoParaComprar(nombre, coste, false);
+                controlador_Partida.textoParaComprar(string_nombre, int_coste, false);
                 if (playerInput.actions["Interactuar"].WasPressedThisFrame())
                 {
-                    if (controlador_Partida.int_puntos >= coste)
+                    if (controlador_Partida.int_puntos >= int_coste)
                     {
-                        controlador_Partida.restarPuntos(coste);
+                        controlador_Partida.restarPuntos(int_coste);
                         audioSource.clip = audiosCompra[0];
                         comprar();
 
@@ -58,10 +66,10 @@ public class StaminUp : MonoBehaviour
 
     private void comprar()
     {
-        controlador_Jugador.mult_velocidad = 1.55f;
+        controlador_Jugador.float_multVelocidad = 1.55f;
         controlador_Partida.activarVentaja(imagenVentaja);
 
-        comprado = true;
+        bool_comprado = true;
         controlador_Partida.textoParaComprarDesactivar();
     }
 }

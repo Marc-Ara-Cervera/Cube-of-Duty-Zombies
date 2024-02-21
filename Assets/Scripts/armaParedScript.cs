@@ -6,15 +6,19 @@ using UnityEngine.InputSystem;
 
 public class armaParedScript : MonoBehaviour
 {
+    [Header("GameObjects")]
+    public GameObject GO_armaGameObject;
+
+    [Header ("Audio")]
+    private AudioSource audioSource;
+    public AudioClip[] audiosCompra;
+
+    [Header("Scripts")]
+    public ArmaScript armaScript;
+    private PlayerInput playerInput;
     private ControladorUI controladorUI;
     private ControladorPartida controladorPartida;
     private Inventario inventario;
-    private GameObject arma;
-    private AudioSource audioSource;
-    public AudioClip[] audiosCompra;
-    public ArmaScript armaScript;
-    public GameObject armaGameObject;
-    private PlayerInput playerInput;
 
     // Start is called before the first frame update
     void Start()
@@ -22,8 +26,7 @@ public class armaParedScript : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         controladorUI = GameObject.Find("ControladorPartida").GetComponent<ControladorUI>();
         controladorPartida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
-        arma = GameObject.Find("Arma");
-        inventario = arma.GetComponent<Inventario>();
+        inventario = GameObject.Find("Arma").GetComponent<Inventario>();
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
     }
 
@@ -58,7 +61,7 @@ public class armaParedScript : MonoBehaviour
                         {
                             if (!(inventario.ObtenerNoEquipada().GetComponent<ArmaScript>().getArma().getNombre().Equals(armaScript.getArma().getNombre())))
                             {
-                                inventario.EquiparArma(armaGameObject);
+                                inventario.EquiparArma(GO_armaGameObject);
                                 controladorPartida.restarPuntos(armaScript.getArma().int_precio);
                                 audioSource.clip = audiosCompra[0];
                                 controladorUI.interaccionActivo(false);
@@ -70,7 +73,7 @@ public class armaParedScript : MonoBehaviour
                         }
                         else
                         {
-                            inventario.EquiparArma(armaGameObject);
+                            inventario.EquiparArma(GO_armaGameObject);
                             controladorPartida.restarPuntos(armaScript.getArma().int_precio);
                             audioSource.clip = audiosCompra[0];
                             controladorUI.interaccionActivo(false);

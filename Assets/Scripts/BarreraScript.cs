@@ -5,31 +5,34 @@ using UnityEngine.InputSystem;
 
 public class BarreraScript : MonoBehaviour
 {
+    [Header("Scripts")]
     private ControladorUI controladorUI;
     private ControladorPartida controladorPartida;
-    private AudioSource audioSource;
-    private BoxCollider boxCollider;
-    public GameObject[] maderas;
-    private bool reparable = true;
-    public float vida;
-    private float vidaPorMadera;
-    public bool destruida = false;
     private PlayerInput playerInput;
 
+    [Header("Objetos")]
+    public GameObject[] GO_maderas;
+
+    [Header("Variables")]
+    private bool bool_reparable = true;
+    public bool bool_destruida = false;
+    public float float_vida;
+    private float float_vidaPorMadera;
+
+    [Header("Audio")]
+    private AudioSource audioSource;
     public AudioClip[] audiosRomper;
     public AudioClip audioReparación;
     //Hacer que las maderas se caigan 
 
     void Start()
     {
-
         controladorUI = GameObject.Find("ControladorPartida").GetComponent<ControladorUI>();
         controladorPartida = GameObject.Find("ControladorPartida").GetComponent<ControladorPartida>();
         audioSource = GetComponent<AudioSource>();
-        boxCollider = GetComponent<BoxCollider>();
-        vida = 200;
-        maderas = getMaderas();
-        vidaPorMadera = vida / maderas.Length;
+        float_vida = 200;
+        GO_maderas = getMaderas();
+        float_vidaPorMadera = float_vida / GO_maderas.Length;
 
         playerInput = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInput>();
     }
@@ -49,18 +52,18 @@ public class BarreraScript : MonoBehaviour
     public void restarVida(float daño)
     {
         int maderasAdesactivar;
-        vida -= daño;
+        float_vida -= daño;
         audioSource.clip = audiosRomper[Random.Range(0, audiosRomper.Length)];
         audioSource.Play();
-        maderasAdesactivar = (int)(maderas.Length - (vida / vidaPorMadera));
+        maderasAdesactivar = (int)(GO_maderas.Length - (float_vida / float_vidaPorMadera));
         for (int i = 0; i < maderasAdesactivar; i++)
         {
-            maderas[i].SetActive(false);
+            GO_maderas[i].SetActive(false);
         }
 
-        if (vida <= 0)
+        if (float_vida <= 0)
         {
-            destruida = true;
+            bool_destruida = true;
         }
     }
 
@@ -68,27 +71,27 @@ public class BarreraScript : MonoBehaviour
     {
         audioSource.clip = audioReparación;
         audioSource.Play();
-        if (vida + num > 200)
+        if (float_vida + num > 200)
         {
-            vida = 200;
+            float_vida = 200;
         }
         else
         {
-            vida += num;
+            float_vida += num;
         }
 
-        if (vida > 0)
+        if (float_vida > 0)
         {
-            destruida = false;
+            bool_destruida = false;
         }
     }
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Player") && vida < 200)
+        if (other.CompareTag("Player") && float_vida < 200)
         {
             controladorUI.textoReparar(true);
-            if (playerInput.actions["Interactuar"].IsPressed() && reparable)
+            if (playerInput.actions["Interactuar"].IsPressed() && bool_reparable)
             {
                 StartCoroutine(reparacion());
             }
@@ -110,22 +113,22 @@ public class BarreraScript : MonoBehaviour
     IEnumerator reparacion()
     {
         int maderasAactivar;
-        reparable = false;
+        bool_reparable = false;
         reparar(40);
-        maderasAactivar = (int)(vida / vidaPorMadera);
+        maderasAactivar = (int)(float_vida / float_vidaPorMadera);
         for (int i = 0; i < maderasAactivar; i++)
         {
-            if (!maderas[i].active)
+            if (!GO_maderas[i].active)
             {
-                maderas[i].SetActive(true);
-                maderas[i].GetComponent<MaderaScript>().colocarMadera();
+                GO_maderas[i].SetActive(true);
+                GO_maderas[i].GetComponent<MaderaScript>().colocarMadera();
                 controladorPartida.sumarPuntos(10);
 
             } 
         }
         yield return new WaitForSeconds(3.3f);
-        reparable = true;
-        if(vida >= 200)
+        bool_reparable = true;
+        if(float_vida >= 200)
         {
             controladorUI.textoReparar(false);
         }
