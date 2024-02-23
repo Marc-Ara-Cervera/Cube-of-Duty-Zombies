@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 0.65
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.12838991, g: 0.10058127, b: 0.033609584, a: 0.65}
+  m_IndirectSpecularColor: {r: 0.128374, g: 0.10057595, b: 0.0336077, a: 0.65}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -156657,13 +156657,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2b91798f937e144a83121a088d83354, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  comprado: 0
+  imagenVentaja: {fileID: 21300000, guid: fc8702fd2a5db5745bb08c7e2f992b12, type: 3}
   audiosCompra:
   - {fileID: 8300000, guid: 595c9b250f253d5449924ebd0bca1432, type: 3}
   - {fileID: 8300000, guid: bdda7a1906cd68b4eb6107662743b791, type: 3}
-  imagenVentaja: {fileID: 21300000, guid: fc8702fd2a5db5745bb08c7e2f992b12, type: 3}
-  coste: 5000
-  nombre: DoubleTap
+  boo_comprado: 0
+  int_coste: 0
+  str_nombre: 
 --- !u!82 &312296506
 AudioSource:
   m_ObjectHideFlags: 0
@@ -165554,16 +165554,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dd6d5c2f69894f46bb83db40c864f9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocidad: 10
-  cc: {fileID: 350877987}
-  camara: {fileID: 963194225}
-  correr: {fileID: 0}
-  v_vertical: {x: 0, y: 0, z: 0}
+  CharacterController: {fileID: 350877987}
+  GO_camara: {fileID: 963194225}
+  float_velocidad: 8
+  v3_vertical: {x: 0, y: 0, z: 0}
+  bool_corriendo: 0
   controlador_Partida: {fileID: 1773024095}
   controlador_Jugador: {fileID: 350877989}
-  corriendo: 0
-  joystickI: {fileID: 0}
-  joystickD: {fileID: 0}
 --- !u!136 &350877984
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -165642,16 +165639,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 129cfa6eced41a24a9f16370db56fadd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  float_vida: 0
-  int_vidaInicial: 0
   float_velocidadFinal: 0
-  mult_velocidad: 1
-  mult_recarga: 1
+  float_vida: 0
+  float_multVelocidad: 1
+  float_multRecarga: 1
+  int_vidaInicial: 0
+  bool_ocupado: 0
   GO_camara: {fileID: 963194225}
   movimiento: {fileID: 350877982}
   controlador_Partida: {fileID: 1773024095}
   controlador_UI: {fileID: 1773024096}
-  ocupado: 0
 --- !u!114 &350877990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224467,12 +224464,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c19f9dda5454816488707a4e144353cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  imagenVentaja: {fileID: 21300000, guid: 544acbc85f12f3343ae2ee33ede0b0bc, type: 3}
+  AS_Recarga: {fileID: 0}
   audiosCompra:
   - {fileID: 8300000, guid: 595c9b250f253d5449924ebd0bca1432, type: 3}
   - {fileID: 8300000, guid: bdda7a1906cd68b4eb6107662743b791, type: 3}
-  imagenVentaja: {fileID: 21300000, guid: 544acbc85f12f3343ae2ee33ede0b0bc, type: 3}
-  coste: 2000
-  nombre: Stamin-Up
+  int_coste: 0
+  string_nombre: 
 --- !u!1001 &621337060
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -265885,12 +265883,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c02c44ccc355b724dbfc85b6fbbeafc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  img_Ventaja: {fileID: 0}
+  int_coste: 0
+  str_nombre: 
   audiosCompra:
   - {fileID: 8300000, guid: 595c9b250f253d5449924ebd0bca1432, type: 3}
   - {fileID: 8300000, guid: bdda7a1906cd68b4eb6107662743b791, type: 3}
-  imagenVentaja: {fileID: 21300000, guid: 1a8860a84dd6b49418a5515055a1eaf0, type: 3}
-  coste: 2500
-  nombre: Juggernog
 --- !u!1001 &789307741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -300942,8 +300940,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eb721b944084fb4fb38b05ec3b3c51b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  multSensH: 10
-  multSensV: 10
+  float_multSensH: 7
+  float_multSensV: 7
   jugador: {fileID: 350877981}
   barraSensivilidad: {fileID: 387056312}
   textoSensibilidad: {fileID: 2075520511}
@@ -532906,13 +532904,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef55152e47637ef478fbef5d84723216, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  imagenVentaja: {fileID: 21300000, guid: ca0769176a1385843972612c33c7f394, type: 3}
   AS_Recarga: {fileID: 594948067}
   audiosCompra:
   - {fileID: 8300000, guid: 595c9b250f253d5449924ebd0bca1432, type: 3}
   - {fileID: 8300000, guid: bdda7a1906cd68b4eb6107662743b791, type: 3}
-  imagenVentaja: {fileID: 21300000, guid: ca0769176a1385843972612c33c7f394, type: 3}
-  coste: 3000
-  nombre: SpeedCola
+  int_coste: 0
+  string_nombre: 
 --- !u!82 &1953933439
 AudioSource:
   m_ObjectHideFlags: 0
@@ -545479,8 +545477,8 @@ MonoBehaviour:
   animator: {fileID: 1979761678}
   mrCuchillo: {fileID: 571918561}
   GO_Arma: {fileID: 821600865}
-  cuchilloAcierto: {fileID: 8300000, guid: 1d92abf9c97bbef4a9dd1e8a9bf99176, type: 3}
-  cuchilloFallo: {fileID: 8300000, guid: f7b784490a0dc6a489e4d9bed40f277b, type: 3}
+  AC_cuchilloAcierto: {fileID: 0}
+  AC_cuchilloFallo: {fileID: 0}
 --- !u!82 &1979761680
 AudioSource:
   m_ObjectHideFlags: 0

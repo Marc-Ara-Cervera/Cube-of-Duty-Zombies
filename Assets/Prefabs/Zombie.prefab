@@ -1119,8 +1119,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nma: {fileID: 4272737971613023289}
-  tempAtaque: 6
-  "gru\xF1idos":
+  GO_potenciadores: []
+  GO_posicionPotenciador: {fileID: 0}
+  "AC_gru\xF1idos":
   - {fileID: 8300000, guid: 98949440a426e804890b29dfd1569ed7, type: 3}
   - {fileID: 8300000, guid: 90cd7cca6c7fb474eaa12f5a9fe6b2e9, type: 3}
   - {fileID: 8300000, guid: f3e7f0248ac829247b321422a07d0769, type: 3}
@@ -1130,9 +1131,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 112830f8dee9efa4b804f8b6832fbcf7, type: 3}
   - {fileID: 8300000, guid: 6f6776621cf98da4f9c4254b0d7823c8, type: 3}
   - {fileID: 8300000, guid: 36a9992521a09414e8a92b00077a3eae, type: 3}
-  potenciadores:
-  - {fileID: 735330592729954312, guid: 26c414b6a96e4714b8b0bca1a41a84d4, type: 3}
-  - {fileID: 2434506106301497488, guid: ca8f900e4b72d9e4586670f7e8d41222, type: 3}
-  - {fileID: 5065736437194947449, guid: 2eafc852658f09443a3362b0af0508bd, type: 3}
-  - {fileID: 8073764478611773282, guid: 42a1429c5b139a14f99994916919f7e2, type: 3}
-  posicionPotenciador: {fileID: 7659775823882005405}
+  float_tempAtaque: 5

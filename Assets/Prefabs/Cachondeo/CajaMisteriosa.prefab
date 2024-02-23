@@ -246,7 +246,6 @@ MonoBehaviour:
   - {fileID: 1426054029988466303, guid: 6d97ae8bee5988d4a9db980b2eb1f686, type: 3}
   - {fileID: 1426054029988466303, guid: 3a74050ad3ecbff4987f0ad305a8e146, type: 3}
   - {fileID: 168738494892542700, guid: d077f29d025d8064b9748f6705bca8a1, type: 3}
-  GO_arma: {fileID: 0}
   audiosCompra:
   - {fileID: 8300000, guid: d7ad5e4a9169748489c7beb21876f41c, type: 3}
   - {fileID: 8300000, guid: bdda7a1906cd68b4eb6107662743b791, type: 3}
@@ -260,7 +259,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: d7ad5e4a9169748489c7beb21876f41c, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 7a631ca690af0cd48ae12c1daacd1565, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
